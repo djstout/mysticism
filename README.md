@@ -24,8 +24,8 @@ in English. Part One, "The Mystic Fact", asks what mysticism is and how it diffe
 magic. Part Two, "The Mystic Way", follows the stages the mystics describe, from the awakening of the self through
 purgation, illumination and the dark night of the soul to the unitive life. Underhill quotes hundreds of them, from
 Plotinus and Dionysius to St. Teresa, Ruysbroeck, Jacob Boehme and Blake. An appendix sketches the history of
-European mysticism, and a bibliography lists their works. Underhill revised the book through twelve editions. This
-Reader's Edition rebuilds the last, of 1930, from a scan, so you can read it comfortably on a phone or e-reader, or
+European mysticism, and a bibliography lists their works. By 1930 it had reached its twelfth edition, which Underhill
+revised for the last time. This Reader's Edition rebuilds that edition from a scan, so you can read it comfortably on a phone or e-reader, or
 print it.
 
 ## Downloads
