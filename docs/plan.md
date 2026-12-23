@@ -20,6 +20,19 @@ are cited). Every later printing reprints it.
 - **Third reading for doubtful words:** Internet Archive `mysticismstudyin1911unde`, the 1911 first edition (OCR text
   only). The 1930 text differs in places, so it settles spellings and quotations, not wording.
 
+## Scan change (2026-12-22)
+
+The Claremont scan (`mysticismstudyin0000unde`, files `Mysticism (1930) - …` in `original/`) turned out to have text
+cut off at the gutter on nearly every page, and the first ScanRead.AI run on it is unusable. The edition is built
+instead from Internet Archive `mysticism0000evel_s2q6` (files `Mysticism (1930 text, Dutton reprint) - …`): a later
+Dutton printing from the same plates, page for page, with full margins. It is a printing of the thirteenth edition
+(1940), which adds only a four-page "Bibliographical Note to the Thirteenth Edition" (pp. 505–508, books of 1930–40)
+before the index. That note is left out: its US status is uncertain, and without it the text is the 1930 one. The
+index therefore runs pp. 509–519 in this printing against 505–513 in 1930: its page references to the text are the
+same. `tools/check_scan_edges.py` passes this scan except pp. xi (preface) and xviii (contents), whose edges are
+cut: their text comes from the Methuen 1930 scan (DLI) during proofreading. Scan page = printed page + 22 in the body.
+The Claremont files stay as a further reading of the 1930 printing.
+
 ## Existing free editions
 
 - Not on Project Gutenberg or Standard Ebooks (they have only *Practical Mysticism*, 1914).
