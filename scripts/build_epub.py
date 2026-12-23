@@ -21,6 +21,8 @@ import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 
+from PIL import Image
+
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import layout  # noqa: E402
 import text as page_text  # noqa: E402
@@ -35,7 +37,7 @@ OUT = ROOT / "build" / "Mysticism.epub"
 BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/mysticism/1930"))
 
 # The Anamnesis Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
+EDITION, EDITION_YEAR, EDITOR = "1.2", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/mysticism"
 
 
@@ -1116,6 +1118,20 @@ def opf(files, images):
 """
 
 
+def with_dimensions(doc):
+    """Give every image its width and height, which KOReader needs to lay out a page before the image loads."""
+    def add(m):
+        tag = m.group(0)
+        src = re.search(r'src="images/([^"]+)"', tag)
+        if " width=" in tag or not src:
+            return tag
+        name = src.group(1)
+        with Image.open(COVER) as im:
+            w, h = im.size
+        return tag.replace("<img ", f'<img width="{w}" height="{h}" ', 1)
+    return re.sub(r"<img [^>]*>", add, doc)
+
+
 def main():
     pages, raw_notes = load()
     for t in pages.values():
@@ -1163,6 +1179,7 @@ def main():
     images = ["cover.jpg"] if COVER.exists() else []
     OUT.parent.mkdir(exist_ok=True)
     tmp = OUT.with_suffix(".tmp.epub")
+    docs = {f: with_dimensions(d) for f, d in docs.items()}
     with zipfile.ZipFile(tmp, "w") as z:
         z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
         z.writestr("META-INF/container.xml", """<?xml version="1.0" encoding="UTF-8"?>
