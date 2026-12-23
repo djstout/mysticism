@@ -18,7 +18,7 @@ To deal with in the build (PROOFREADING), by PDF page:
 - 369: note 2 (Ibid., Letter to Dorothy the Deacon…) is numbered 1.
 - 431: note 2 ("Buchlein von der ewigen Weisheit") is marked "e" in place of 2, and the dotted line in the poem is missing.
 - 437: a stray "se." line inside note 2.
-- 460 (p. 434): note 7 ends “Aurea Dicta,” with no section number in the printed page itself (not an OCR loss).
+- 460 (p. 438): note 7 ends “Aurea Dicta,” with no section number in the printed page itself (not an OCR loss).
 - 57 (body): the quotation “. . . io vidi / Ambo le corte del ciel manifeste.”² after “complementary directions:—” is missing; ScanRead has `$$ "" $$` in its place.
 - 75: ScanRead's note 1 (Note to the 12th Edition) stops at "some dis-"; drop it, the restored note is complete.
 - 169: the body reference after "overtake the Sun." is printed ² (ScanRead has ³).
