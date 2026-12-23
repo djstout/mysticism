@@ -94,8 +94,8 @@ def main():
 
     # the EPUB records when it was built: if that is all that differs from the committed one, keep the committed one
     changed = run("git", "status", "--porcelain", capture=True).splitlines()
-    epub = f' M "build/{NAME}.epub"'
-    if epub in changed and same_epub(BUILD / f"{NAME}.epub", subprocess.run(
+    epub = next((x for x in (f' M "build/{NAME}.epub"', f" M build/{NAME}.epub") if x in changed), None)   # git quotes a name with spaces
+    if epub and same_epub(BUILD / f"{NAME}.epub", subprocess.run(
             ["git", "show", f"HEAD:build/{NAME}.epub"], cwd=ROOT, capture_output=True, check=True).stdout):
         run("git", "checkout", "--", f"build/{NAME}.epub")
         changed.remove(epub)
