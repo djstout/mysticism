@@ -14,6 +14,7 @@ title (scan 23, p. 1) to the index; the prefaces and contents (scans 9-20) are p
 import html
 import difflib
 import re
+import unicodedata
 import sys
 import uuid
 import zipfile
@@ -625,6 +626,7 @@ def contents_page(sections):
         part = s.part
         name = f"{s.number}. {typeset(s.title)}" if s.number else typeset(s.title)
         rows.append(f'<li><a href="{s.file}">{name}</a> <span class="toc-pg">p. {s.start}</span></li>')
+    rows.append(f'<li><a href="index.xhtml">Index</a> <span class="toc-pg">p. {page_label(INDEX_FIRST)}</span></li>')
     rows.append('</ul><h2 class="toc-group">Reader’s Edition</h2><ul class="toc-list">'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
     return page_doc("Contents", header("Contents") + pb("xvii") + "\n".join(rows) + pb("xviii"))
@@ -646,6 +648,7 @@ def nav_doc(sections, page_targets):
         else:
             toc.append(f'<li><a href="{s.file}">{typeset(s.title)}</a></li>')
             i += 1
+    toc.append('<li><a href="index.xhtml">Index</a></li>')
     toc.append('<li><a href="about.xhtml">About This Edition</a></li>')
     plist = "\n".join(f'<li><a href="{f}#p{l}">{l}</a></li>' for l, f in page_targets)
     first = next(s.file for s in sections if s.part)
@@ -664,10 +667,139 @@ def nav_doc(sections, page_targets):
 <li><a epub:type="titlepage" href="title.xhtml">Title Page</a></li>
 <li><a epub:type="toc" href="contents.xhtml">Contents</a></li>
 <li><a epub:type="bodymatter" href="part1.xhtml">Part One</a></li>
+<li><a epub:type="index" href="index.xhtml">Index</a></li>
 </ol></nav>
 </body>
 </html>
 """
+
+
+INDEX_MD = ROOT / "proofreading" / "index.md"        # by scripts/read_index.py
+INDEX_FIRST = 531
+
+
+def index_lines():
+    """The index's printed lines, [(scan, level, text)], with the corrections of INDEX in proofreading.py."""
+    from proofreading import INDEX
+    rows = [(int(p), int(l), t) for p, l, t in
+            re.findall(r"^(\d{3}) \| (\d) \| (.*)$", INDEX_MD.read_text(encoding="utf-8"), re.M)]
+    for scan, old, new in INDEX:
+        hits = [i for i, r in enumerate(rows) if r[0] == scan and r[2] == old]
+        if len(hits) != 1:
+            sys.exit(f"proofreading.py INDEX: {old!r} is on page {scan} {len(hits)} times")
+        i = hits[0]
+        repl = []
+        for part in ([] if new is None else new.split("\n")):
+            m = re.match(r"(\d)\|(.*)", part)
+            repl.append((scan, int(m.group(1)), m.group(2)) if m else (scan, rows[i][1], part))
+        rows[i:i + 1] = repl
+    return rows
+
+
+def index_key(t):
+    """What a "see" reference names: the heading up to its first comma, in plain letters only."""
+    t = re.sub(r"<[^>]+>|\x03[^\x04]*\x04", "", t)
+    t = unicodedata.normalize("NFD", re.split(r",|—| \(", t)[0].lower())
+    return re.sub(r"[^a-z]", "", t)
+
+
+def index_doc(page_file):
+    """The book's index: its page numbers link to the pages, its "see" references to the entries they name."""
+    entries = []                         # [level, text, scan, small capitals]
+    for scan, level, t in index_lines():
+        t = t.strip().lstrip("_ ")                         # specks before a line
+        t = re.sub(r"(\d)\s*[;)](?=\s*\d|\s*$)", r"\1,", t)  # "99;" "337)": a comma misread
+        t = re.sub(r"\s+;$", "", t)
+        t = re.sub(r",(?=\d)", ", ", t)
+        t = re.sub(r"(\d) (?=\d)", r"\1, ", t)                # a comma the reading lost
+        t = re.sub(r",$", ",", t)
+        if re.search(r"\(continued\)", t):
+            continue                     # a heading repeated at the head of a column
+        if level == 2 and entries:
+            e = entries[-1]
+            e[1] = join_hyphen(e[1], t) if e[1].endswith("-") and t[:1].islower() else e[1] + " " + t
+            continue
+        caps = level == 0 and bool(re.match(r"[‘“*]?[A-Z][A-Za-z]*[A-Z][A-Za-z]*\b", t)) and \
+            sum(c.isupper() for c in re.match(r"\W*(\w+)", t).group(1)) >= 2
+        if caps:                         # a letter's first entry, its first word in small capitals
+            t = re.sub(r"^(\W*)(\w+)", lambda m: m.group(1) + m.group(2).capitalize(), t)
+        entries.append([level, t, scan, caps])
+
+    for e in entries:
+        e[1] = re.sub(r",\s*$", "", e[1])
+
+    def initial(t):
+        return (re.findall(r"[A-Z]", re.sub(r"^(d’|de |l’)", "", t)) or [""])[0]
+
+    mains = [(i, initial(e[1])) for i, e in enumerate(entries) if e[0] == 0]
+    opens, current = set(), ""
+    for k, (i, c) in enumerate(mains):
+        if c > current and (entries[i][3] or all(c2 == c for _, c2 in mains[k + 1:k + 3])):
+            opens.add(i)
+            current = c
+    keys = {}
+    for i, e in enumerate(entries):
+        if e[0] == 0:
+            keys.setdefault(index_key(e[1]), f"ix{i}")
+
+    linked = missing = 0
+
+    def link(m):
+        nonlocal linked, missing
+        n = m.group(1)
+        if n not in page_file:
+            missing += 1
+            return n
+        linked += 1
+        return f'<a class="idx-link" href="{page_file[n]}#p{n}">{n}</a>'
+
+    def target(nm, where):
+        """The entry a "see" names: its heading; or the one heading that begins with it, or shares its stem
+        ("see Alchemy": Alchemists); of two, the one that names the referring entry ("Aquinas, see Thomas")."""
+        k = index_key(nm)
+        if not k:
+            return None
+        if k in keys:
+            return keys[k]
+        for near in ([v for h, v in keys.items() if h.startswith(k) or k.startswith(h) and len(h) > 3],
+                     [v for h, v in keys.items() if len(k) >= 6 and h[:6] == k[:6]]):
+            if len(near) > 1:
+                near = [v for v in near if index_key(where) in index_key(entries[int(v[2:])][1]) +
+                        re.sub(r"[^a-z]", "", entries[int(v[2:])][1].lower())]
+            if len(near) == 1:
+                return near[0]
+        return None
+
+    def see(m, where):
+        out = []
+        for nm in re.split(r"( and )", m.group(2)):
+            t = target(nm, where) if nm != " and " else None
+            out.append(f'<a class="xref" href="#{t}">{nm}</a>' if t else nm)
+        return f"<i>{m.group(1)}</i> " + "".join(out)
+
+    out = [header("Index"),
+           '<p class="readers-note first">The book’s index. Tap a page number to go to that page, or a '
+           '<i>see</i> reference to go to the entry.</p>']
+    letters = [initial(entries[i][1]) for i in sorted(opens)]
+    out.append('<p class="az-bar">' + " ".join(f'<a href="#idx-{c}">{c}</a>' for c in letters) + "</p>")
+    scan = None
+    for i, (level, t, p, _) in enumerate(entries):
+        marks = ""
+        while scan is None or scan < p:
+            scan = INDEX_FIRST if scan is None else scan + 1
+            marks += pb(page_label(scan))
+        if i in opens:
+            c = initial(t)
+            out.append(f'<h2 class="idx-letter" id="idx-{c}">{c}</h2>')
+        body = typeset(t)
+        body = re.sub(r"(?<![\w.])(\d{1,3})(?![\w])", link, body)
+        body = re.sub(r"\bseq\.", "<i>seq.</i>", body)
+        body = re.sub(r"\b(see also|see)\b (.+)$", lambda m: see(m, t), body)
+        anchor = f' id="ix{i}"' if level == 0 and keys.get(index_key(t)) == f"ix{i}" else ""
+        out.append(f'<p class="idx-entry{" idx-sub" if level else ""}"{anchor}>{marks}{body}</p>')
+    if missing:
+        sys.exit(f"index: {missing} page numbers with no page")
+    return page_doc("Index", "\n".join(out)), linked
 
 
 def edition_credit():
@@ -752,6 +884,8 @@ def main():
         nnotes += n
     if sum(len(v) for v in notes.values()) != nnotes:
         sys.exit(f"{nnotes} notes referred to, but notes.md has {sum(len(v) for v in notes.values())}")
+    page_file = {pid: f for f, x in docs.items() for pid in re.findall(r'<span class="pb" id="p([^"]+)"', x)}
+    docs["index.xhtml"], nlinks = index_doc(page_file)
     docs["contents.xhtml"] = contents_page(sections)
     docs["about.xhtml"] = about_page()
 
@@ -784,7 +918,7 @@ def main():
             z.write(COVER, "OEBPS/images/cover.jpg", compress_type=zipfile.ZIP_STORED)
     tmp.replace(OUT)
     print(f"Built {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.1f} MB): {len(sections)} sections, "
-          f"{nnotes} notes, {len(page_targets)} page markers")
+          f"{nnotes} notes, {len(page_targets)} page markers, {nlinks} index links")
 
 
 if __name__ == "__main__":

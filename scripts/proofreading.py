@@ -165,3 +165,50 @@ NOTES = [
     (99, 3, "“Fioretti.” Delle Istimati. (Arnold’s translation.)"),
     (99, 4, 'Richard Rolle, “The Fire of Love” (Early English Text Society), bk. i. cap. xv. In this and subsequent quotations from Rolle’s Incendium Amoris I have usually adopted Misyn’s fifteenth-century translation; slightly modernizing the spelling, and, where necessary, correcting from the Latin his errors and obscurities.'),
 ]
+
+
+# The index, as scripts/read_index.py reads it into proofreading/index.md, read against the scan where its three
+# readings disagree or a line's level does not suit its text: (scan, the line as read, the line as printed, or None
+# to drop it). "1|" before the new text sets the line's level (0 main entry, 1 sub-entry, 2 run over).
+INDEX = [
+    (531, "S€]., 273 seq., 332", "seq., 273 seq., 332"),
+    (531, "*Attar, 131, 132, 226, 462", "‘Attar, 131, 132, 226, 462"),
+    (531, "TOI, 192, 222, 234, 238, 258, 367,", "101, 192, 222, 234, 238, 258, 367,"),
+    (531, "50.9", None),
+    (531, "461,.470", "461, 470"),                                     # a printer's mark
+    (533, "367, 309, 412, 415 seq., 418 seq.,", "367, 369, 412, 415 seq., 418 seq.,"),
+    (533, "Per-", None),                                     # read out of order: it ends the line below
+    (533, "Disintegrated Personality, see", "Disintegrated Personality, see Per-"),
+    (534, "460, 467 p", "460, 467"),                         # specks
+    (534, "Gardiner, Edmund, 59, 268, 294", "Gardner, Edmund, 59, 268, 294"),   # misprint: the notes' Gardner
+    (535, "Hébert, M. 71 ;", "Hébert, M., 71"),
+    (536, "ve—", "0|Love—"),
+    (538, "341, 346, 423 h", "341, 346, 423"),
+    (539, "in Dark Night, 385 seq.«", "in Dark Night, 385 seq."),
+    (540, "Süfis, 63, 80, 83, 92, 96, 108, 127, 130,", "Sūfis, 63, 80, 83, 92, 96, 108, 127, 130,"),
+    (540, "Thomas & Kempis, 19, 217, 278, 437,", "Thomas à Kempis, 19, 217, 278, 437,"),
+    (541, "423 in", "423"),
+    (534, "ae", "464"),
+    (534, "as Being, 37 seq., 127, 249; 337s", "as Being, 37 seq., 127, 249, 337,"),
+    (534, "immanent, 99 seq., 103, 128, 263,", "1|immanent, 99 seq., 103, 128, 263,"),   # set further in than its fellows
+    (535, "LL", None),                                       # a printer's mark
+    (535, "6", None),                                        # the end of "306", read twice
+    (535, "303", "363"),
+    (535, "642", "426"),
+    (536, "Lucidity, Mystic, 58 seq., 1977, 238,", "Lucidity, Mystic, 58 seq., 177, 238,"),
+    (536, "Macarius of Egypt, St.,", "Macarius of Egypt, St., 457"),
+    (536, "Maeterlinck, Mee aoe", "Maeterlinck, M., 340"),
+    (536, "69", "469"),
+    (537, "I", None),                                        # "381" read twice
+    (537, "6", None),
+    (537, "393", "363"),
+    (538, "Poiret; P1472", "Poiret, P., 472"),
+    (538, "RAsr‘A, 85, 248, 462", "Rābi‘a, 85, 248, 462"),
+    (538, "Pratt, J. B., 52, 138, 1775 209 nsegey", "Pratt, J. B., 52, 138, 177, 269 seq.,"),
+    (538, "288", "2|288"),
+    (539, "on contemplation, 117, seq.", "on contemplation, 117, 333, 345 seq."),
+    (539, "on Birth of Son, Ha eae gene", "on Birth of Son, 119, 122"),
+    (539, "conversion of, see etme", "conversion of, see Conversion"),
+    (541, "sciousness x", "sciousness"),
+    (541, "sense, 56 seq., 70 seq.", "sense, 56 seq., 70 seq.\n1|powers, 63\n1|life, 213"),    # lines the hOCR lost
+]
