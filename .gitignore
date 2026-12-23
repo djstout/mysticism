@@ -1,0 +1,16 @@
+.DS_Store
+__pycache__/
+*.pyc
+build/*.tmp.epub
+build/ocr-pack*/
+
+# Full-resolution page images of the scan (over GitHub's file limit), from the Internet Archive item
+# mysticismstudyin0000unde (mysticismstudyin0000unde_jp2.zip). Used for crops and the slant of each word.
+original/*page images.zip
+original/pages/
+
+# The typeset PDF, rebuilt from the EPUB
+build/*.pdf
+
+# Scan crops handed to Antigravity as cover references
+build/cover-ref/

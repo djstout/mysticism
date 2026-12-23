@@ -1,0 +1,82 @@
+# Mysticism (1930): plan
+
+## The book
+
+Evelyn Underhill, *Mysticism: A Study in the Nature and Development of Man's Spiritual Consciousness*. First published
+by Methuen in 1911. The **twelfth edition, revised** (Methuen, 1930) is Underhill's last revision: a new Preface to the
+Twelfth Edition, a "Note to the 12th Edition" in Part One, and a bibliography brought up to date (works of 1926–1927
+are cited). Every later printing reprints it.
+
+## Edition and scans
+
+- **Primary scan:** Internet Archive `mysticismstudyin0000unde`, School of Theology at Claremont. Dutton's US issue of
+  the revised edition: "Revised edition. New York: E. P. Dutton and Company Inc.", "Printed in Great Britain" (by Unwin
+  Brothers, the Methuen printers), so the Methuen sheets. The Library of Congress card pasted in at the end (scan 545)
+  reads "Rev. ed. New York, E. P. Dutton and company, inc. [1930]". Greyscale, 360 ppi, with the Archive's hOCR.
+  No 1948 foreword (the later Dutton "sixteenth edition" printings add one; they are not used).
+- **Second witness:** Internet Archive `in.ernet.dli.2015.24525` (Digital Library of India, from the Asiatic Society,
+  Kolkata): the Methuen "Twelfth Edition, Revised", 1930, first printing of the revision. Bitonal, 600 ppi. Its OCR
+  text is kept in `original/`; the scan can be fetched for doubtful readings.
+- **Third reading for doubtful words:** Internet Archive `mysticismstudyin1911unde`, the 1911 first edition (OCR text
+  only). The 1930 text differs in places, so it settles spellings and quotations, not wording.
+
+## Existing free editions
+
+- Not on Project Gutenberg or Standard Ebooks (they have only *Practical Mysticism*, 1914).
+- sacred-texts.com has the 1911 first edition, without the 1930 revision, page numbers or linked notes.
+- LibriVox has an audio reading. Commercial ebooks are mostly from the 1911 text, often without the notes.
+
+## Rights
+
+- **United States:** published 1930. Works published in 1930 entered the public domain on 1 January 2026.
+- **UK, EU and life + 70 countries:** Underhill died in 1941; public domain since 1 January 2012.
+- The edition has no other contributor (no translator, editor or introduction). Public domain everywhere.
+
+## Scan map
+
+The PDF has 546 pages; scan page N (as in the OCR file's `<!-- Page N -->` markers) is hOCR leaf N and page image `_N`.
+
+| Scan | Printed | Contents |
+|---|---|---|
+| 1 | — | front cover (dropped) |
+| 2 | — | library bookplate (dropped) |
+| 3–6 | — | blank (dropped) |
+| 7 | — | half-title |
+| 8 | — | "By the same author" |
+| 9 | — | title page (Dutton, Revised edition) |
+| 10 | — | "Printed in Great Britain" |
+| 11 | — | dedication: In honorem omnium animarum mysticarum |
+| 12 | — | epigraphs (Ruysbroeck, Eucken) |
+| 13–22 | vii–xvi | Preface to the Twelfth Edition |
+| 23–24 | xvii–xviii | Contents |
+| 25–26 | — | blank |
+| 27 | 1 | Part One: The Mystic Fact |
+| 28 | 2 | epigraphs |
+| 29–189 | 3–163 | Part One, chapters I–VII |
+| 190–191 | 165–166 | Part Two: The Mystic Way, epigraphs |
+| 192–468 | 167–442 | Part Two, chapters I–X |
+| 469–477 | 443–451 | Conclusion |
+| 478–499 | 453–473 | Appendix: historical sketch of European mysticism |
+| 500–530 | 475–504 | Bibliography |
+| 531–539 | 505–513 | Index |
+| 540 | — | printer's imprint |
+| 541–546 | — | blanks, catalogue card, back cover (dropped) |
+
+Body: printed page = scan − 26. No plates, figures or fold-outs.
+
+## Structure to recover
+
+- Footnotes on almost every page, numbered from 1 on each page: link both ways, joined where they run over a page.
+- Many block quotations in smaller type; verse quotations line by line.
+- Chapter openings: "CHAPTER N", title, epigraphs.
+- Greek, Latin, French, German, Italian, Spanish quotations: accents and Greek must survive.
+- Bibliography: hanging entries by section. Index: page references to link to the 1930 page anchors.
+- Italics (titles, foreign words, emphasis) from the slant of the scan.
+
+## Steps
+
+1. ScanRead.AI OCR from `build/ocr-pack/for-scanread.pdf` (267 upload pages; 12 non-book pages dropped).
+2. Unpack to `original/Mysticism (1930) - OCR.md`.
+3. Readings: Internet Archive OCR, Apple Vision; the DLI OCR as a third.
+4. Build, proofread to zero, notes, italics, index links, bibliography.
+5. Cover via Antigravity (`tools/make_cover.py`), approval, release.
