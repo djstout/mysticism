@@ -1,0 +1,709 @@
+#!/usr/bin/env python3
+"""Build the Reader's Edition EPUB of *Mysticism* (Evelyn Underhill; the twelfth edition, revised, 1930).
+
+    python3 scripts/build_epub.py      # writes build/Mysticism.epub
+
+Reads proofreading/text.md and proofreading/notes.md, which scripts/collect_notes.py makes from ScanRead.AI's OCR
+with the corrections in scripts/proofreading.py: each page's text without its notes, the reference marks in place,
+and each page's notes. The layout comes from the Internet Archive's hOCR of the same scan (scripts/layout.py): where
+paragraphs begin, which lines are verse and how far each is set in.
+
+Page numbers: the `<!-- Page N -->` markers are pages of the scan PDF. The printed page is N - 22 from the Part One
+title (scan 23, p. 1) to the index; the prefaces and contents (scans 9-20) are pp. vii-xviii.
+"""
+import html
+import re
+import sys
+import uuid
+import zipfile
+from datetime import datetime, timezone
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import layout  # noqa: E402
+import text as page_text  # noqa: E402
+
+ROOT = Path(__file__).resolve().parent.parent
+TEXT = ROOT / "proofreading" / "text.md"
+NOTES = ROOT / "proofreading" / "notes.md"
+COVER = ROOT / "artwork" / "cover.jpg"
+CSS = Path(__file__).resolve().parent / "book.css"
+OUT = ROOT / "build" / "Mysticism.epub"
+BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/mysticism/1930"))
+
+# The Reader's Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
+REPO = "https://github.com/djstout/mysticism"
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Pages and sections
+# ---------------------------------------------------------------------------------------------------------------
+
+ROMAN = ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x", "xi", "xii", "xiii", "xiv", "xv", "xvi", "xvii",
+         "xviii", "xix", "xx"]
+
+
+def page_label(pdf):
+    if 9 <= pdf <= 20:
+        return ROMAN[pdf - 3]
+    if 23 <= pdf <= 526 or 531 <= pdf <= 541:
+        return str(pdf - 22)
+    return None
+
+
+PARTS = {1: ("One", "The Mystic Fact", 23, 24), 2: ("Two", "The Mystic Way", 187, 188)}
+
+# (first scan page, kind, part, chapter number, title)
+SECTIONS = [
+    (9, "preface", None, None, "Preface to the Twelfth Edition"),
+    (14, "preface", None, None, "Preface to the First Edition"),
+    (25, "chapter", 1, "I", "The Point of Departure"),
+    (48, "chapter", 1, "II", "Mysticism and Vitalism"),
+    (66, "chapter", 1, "III", "Mysticism and Psychology"),
+    (92, "chapter", 1, "IV", "The Characteristics of Mysticism"),
+    (117, "chapter", 1, "V", "Mysticism and Theology"),
+    (147, "chapter", 1, "VI", "Mysticism and Symbolism"),
+    (171, "chapter", 1, "VII", "Mysticism and Magic"),
+    (189, "chapter", 2, "I", "Introductory"),
+    (198, "chapter", 2, "II", "The Awakening of the Self"),
+    (220, "chapter", 2, "III", "The Purification of the Self"),
+    (254, "chapter", 2, "IV", "The Illumination of the Self"),
+    (288, "chapter", 2, "V", "Voices and Visions"),
+    (320, "chapter", 2, "VI", "Introversion. Part I: Recollection and Quiet"),
+    (350, "chapter", 2, "VII", "Introversion. Part II: Contemplation"),
+    (380, "chapter", 2, "VIII", "Ecstasy and Rapture"),
+    (402, "chapter", 2, "IX", "The Dark Night of the Soul"),
+    (435, "chapter", 2, "X", "The Unitive Life"),
+    (466, "end", None, None, "Conclusion"),
+    (475, "end", None, None, "Appendix"),
+    (497, "end", None, None, "Bibliography"),
+]
+LAST_PAGE = {14: 17, 171: 186, 435: 465, 497: 526}       # where the next section does not start the next page
+SUBTITLES = {475: "A Historical Sketch of European Mysticism from the Beginning of the Christian Era to the Death "
+                  "of Blake"}
+
+# running heads: the book's title and each chapter's
+HEADS = {"MYSTICISM", "PREFACE", "PREFACE TO THE TWELFTH EDITION", "PREFACE TO THE FIRST EDITION", "CONTENTS",
+         "INTROVERSION: CONTEMPLATION", "INTROVERSION: RECOLLECTION AND QUIET", "INTROVERSION CONTEMPLATION",
+         "APPENDIX", "CONCLUSION", "BIBLIOGRAPHY", "INDEX"} | {s[4].upper() for s in SECTIONS}
+
+VERSE_LINE = "\x0e"     # a line break inside a paragraph, put in by scripts/proofreading.py
+MARK = re.compile(r"\s*\$ \^\{(\d+)\} \$")
+
+
+def load():
+    t = TEXT.read_text(encoding="utf-8")
+    pages = page_text.load()          # pages the collector leaves alone (front matter, index): ScanRead's own
+    pages.update({int(n): b for n, b in re.findall(r"<!-- Page (\d+) -->\n\n(.*?)\n(?=<!-- Page|\Z)", t, re.S)})
+    sup = str.maketrans("¹²³⁴⁵⁶⁷⁸⁹⁰", "1234567890")
+    for k in pages:                    # marks ScanRead set as superscript figures
+        pages[k] = re.sub(r"[¹²³⁴⁵⁶⁷⁸⁹][⁰¹²³⁴⁵⁶⁷⁸⁹]*", lambda m: f" $ ^{{{m.group().translate(sup)}}} $", pages[k])
+    notes = {}
+    for n, b in re.findall(r"<!-- Page (\d+) -->\n\n(.*?)(?=\n<!-- Page|\Z)", NOTES.read_text(encoding="utf-8"),
+                           re.S):
+        notes[int(n)] = [x.strip() for x in b.split("\n\n") if x.strip() and not x.startswith("<!--")]
+    return pages, notes
+
+
+def plain_head(x):
+    """A paragraph as a running head would read: without #, folios and marks."""
+    x = MARK.sub("", x).lstrip("#").strip()
+    return re.sub(r"^(\d{1,3}|[ivxlc]+)\s+|\s+(\d{1,3}|[ivxlc]+)$", "", x).strip()
+
+
+def is_folio(x):
+    return bool(re.fullmatch(r"#*\s*(\d{1,3}|[ivxlc]{1,6})\s*", x))
+
+
+def clean_page(p, body):
+    """The page's paragraphs, without the running head, folio and signature mark."""
+    paras = [x.strip() for x in body.split("\n\n") if x.strip() and "<img" not in x and x.strip() != "---"]
+    k = 0
+    while k < min(3, len(paras)) and (is_folio(paras[k]) or plain_head(paras[k]) in HEADS
+                                      or paras[k] in ("1910", "1930")):
+        k += 1
+    paras = paras[k:]
+    while paras and (is_folio(paras[-1]) or re.fullmatch(r"[A-Z]{1,2}", paras[-1])):
+        paras.pop()
+    return paras
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Words
+# ---------------------------------------------------------------------------------------------------------------
+
+VOCAB = set()
+
+
+def join_hyphen(left, right):
+    """Join a word split at a page end: keep the hyphen only where the book uses the hyphenated form."""
+    a = re.search(r"([A-Za-z]+)-$", left)
+    b = re.match(r"(?:\x03[^\x04]*\x04)*([A-Za-z]+)", right)
+    if a and b:
+        whole, hyph = (a.group(1) + b.group(1)).lower(), (a.group(1) + "-" + b.group(1)).lower()
+        if hyph in VOCAB and whole not in VOCAB:
+            return left + right
+    return left[:-1] + right
+
+
+def double_quotes(s):
+    """Curl the straight double quotes of one paragraph."""
+    out, open_, i = [], False, 0
+    for m in re.finditer(r' *["“”] *', s):
+        before, after = s[:m.start()], s[m.end():m.end() + 1]
+        spaced_before = m.group().startswith(" ") or not before or before[-1] in "(—[\x04‘"
+        spaced_after = m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03\x05"
+        if "“" in m.group() or "”" in m.group():
+            opening = "“" in m.group()
+        elif spaced_before and not spaced_after:
+            opening = True
+        elif spaced_after and not spaced_before:
+            opening = False
+        else:
+            opening = not open_
+        out.append(s[i:m.start()])
+        if opening:
+            out.append((" " if m.group().startswith(" ") and before else "") + "“")
+        else:
+            out.append("”" + (" " if m.group().endswith(" ") and after not in ",;:!?)]" else ""))
+        open_, i = opening, m.end()
+    out.append(s[i:])
+    return "".join(out)
+
+
+def pb(label):
+    return (f'<span class="pb" id="p{label}" epub:type="pagebreak" role="doc-pagebreak" '
+            f'aria-label="Page {label}" title="Page {label}"></span>')
+
+
+def typeset(s, refs=None):
+    """Escape, then set quotation marks, apostrophes, dashes and spacing; marks become note references."""
+    s = html.unescape(s)
+    s = MARK.sub(lambda m: f"\x05{m.group(1)}\x05", s)
+    s = html.escape(s, quote=False)
+    s = re.sub(r"\s+([:;!?])(?!\x05)", r"\1", s)
+    s = re.sub(r"\s+,", ",", s)
+    s = s.replace("--", "—")
+    s = re.sub(r"\s*—\s*", "—", s)
+    s = re.sub(r"\.\s?\.\s?\.", ". . .", s)
+    s = s.replace("''", '"').replace("‘‘", "“").replace("’’", "”")
+    s = double_quotes(s)
+    s = re.sub(r"“\s+", "“", s)
+    s = re.sub(r"(?<=[^\s])\s+”", "”", s)
+    s = re.sub(r"(^|[\s(—\[“\x04])'", lambda m: m.group(1) + "‘", s)
+    s = s.replace("'", "’")
+    s = re.sub(r"‘\s+", "‘", s)
+    s = re.sub(r"\s{2,}", " ", s).strip()
+    s = re.sub(r"\s*" + VERSE_LINE + r"\s*", "<br/>", s)
+    s = re.sub(r"\x03([^\x04]+)\x04", lambda m: pb(m.group(1)), s)
+    if refs is not None:
+        s = re.sub(r"\x05(\d+)\x05", lambda m: refs(int(m.group(1))), s)
+    return re.sub(r"\x05(\d+)\x05", r"<sup>\1</sup>", s)
+
+
+SMALL_WORDS = {"a", "an", "and", "as", "at", "but", "by", "for", "from", "in", "into", "nor", "of", "on", "or", "the",
+               "to", "with"}
+
+
+def title_case(s):
+    words = s.lower().split(" ")
+    out = []
+    for k, w in enumerate(words):
+        if k and w in SMALL_WORDS:
+            out.append(w)
+        else:
+            out.append(re.sub(r"^([^a-z]*)([a-z])", lambda m: m.group(1) + m.group(2).upper(), w))
+    return " ".join(out)
+
+
+def opening_caps(s):
+    """The first word of a chapter, set in capitals: "THE most" -> "The most"."""
+    m = re.match(r"((?:[A-Z][A-Z’']+\s)+)", s)
+    if not m:
+        m = re.match(r"([A-Z][A-Z’']+)(?=[\s,;:.—])", s)
+    if not m:
+        return s
+    run = m.group(1)
+    fixed = " ".join(w if w in ("I", "God") else w[0] + w[1:].lower() for w in run.split(" ") if w)
+    return fixed + (" " if run.endswith(" ") else "") + s[m.end():]
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Blocks: paragraphs, verse and headings, from the pages of a section
+# ---------------------------------------------------------------------------------------------------------------
+
+class Block:
+    def __init__(self, kind, text, pdf, cls=""):
+        self.kind, self.text, self.pdf, self.cls = kind, text, pdf, cls
+        self.lines = []          # verse: [(text, indent, new stanza)]
+
+
+PARA_INDENT = 0.027       # a first line set in by more than this (share of the text width) begins a paragraph
+VERSE_INDENT = 0.11       # a single line set in by more than this is verse
+STANZA_GAP = 1.6          # a gap above a verse line of more than this many line pitches begins a stanza
+
+
+def page_blocks(p, paras):
+    """The page's paragraphs with their layout: [(kind, text, layout.Para)]."""
+    lay = layout.page_layout(p, [MARK.sub("", x) for x in paras])
+    tops = [q.top for q in lay if q.top is not None]
+    out = []
+    for x, q in zip(paras, lay):
+        if x.startswith("#"):
+            bare = x.lstrip("#").strip()
+            if re.match(r"[“\"‘']", bare):
+                out.append(("verse", bare, q))
+            elif re.fullmatch(r"[IVX]{1,4}", bare):
+                out.append(("number", bare, q))
+            elif bare.startswith("("):
+                out.append(("display", bare, q))
+            else:
+                out.append(("heading", bare, q))
+        elif VERSE_LINE in x:
+            out.append(("verse", x, q))
+        elif q.lines and q.single and q.indent > VERSE_INDENT and len(x) < 90:
+            out.append(("verse", x, q))
+        elif re.fullmatch(r"(AUDITION|VISION|AUTOMATIC SCRIPT|RECOLLECTION|QUIET|RAPTURE)", x):
+            out.append(("heading", x, q))
+        else:
+            out.append(("para", x, q))
+    return out, (sorted(b - a for a, b in zip(tops, tops[1:]) if b > a) or [0.03])[len(tops) // 3 if tops else 0]
+
+
+def section_blocks(first, last, pages, heading_drop=True):
+    """The blocks of scan pages first..last; the headings at the top of the first page are left out."""
+    blocks = []
+    for p in range(first, last + 1):
+        if p not in pages:
+            continue
+        paras = clean_page(p, pages[p])
+        if p == first and heading_drop:
+            while paras and (paras[0].startswith("#") or re.fullmatch(r"CHAPTER [IVX]+", paras[0])):
+                paras.pop(0)
+        if not paras:
+            continue
+        items, pitch = page_blocks(p, paras)
+        marker = f"\x03{page_label(p)}\x04" if page_label(p) else ""
+        prev_top = None
+        for k, (kind, x, q) in enumerate(items):
+            last_b = blocks[-1] if blocks else None
+            if kind == "verse":
+                lines = x.split(VERSE_LINE)
+                gap = q.top is not None and prev_top is not None and q.top - prev_top > STANZA_GAP * pitch
+                if last_b and last_b.kind == "verse" and (k or True):
+                    stanza = bool(gap)
+                    last_b.lines.append((marker + lines[0], q.indent, stanza))
+                else:
+                    last_b = Block("verse", "", p)
+                    last_b.lines.append((marker + lines[0], q.indent, False))
+                    blocks.append(last_b)
+                for l in lines[1:]:
+                    last_b.lines.append((l, q.indent, False))
+            elif kind == "para":
+                cont = (last_b is not None and last_b.kind == "para" and q.lines and q.indent < PARA_INDENT
+                        and not re.match(r"\d+\. |\([a-z0-9]\) ", x))
+                if last_b is not None and last_b.kind == "para" and k == 0 and not q.lines:
+                    cont = not re.search(r"[.!?:”’\"]\s*$", MARK.sub("", last_b.text))
+                if cont:
+                    prev = last_b.text.rstrip()
+                    if prev.endswith("-") and not prev.endswith("--") and re.match(r"[a-z]", x):
+                        last_b.text = join_hyphen(prev, marker + x)
+                    else:
+                        last_b.text = prev + " " + marker + x
+                else:
+                    flush = last_b is not None and last_b.kind == "verse" and q.lines and q.indent < PARA_INDENT
+                    blocks.append(Block("para", marker + x, p, "cont" if flush else ""))
+            else:
+                blocks.append(Block(kind, marker + x, p))
+            marker = ""
+            if q.top is not None:
+                prev_top = q.top
+    return blocks
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Notes
+# ---------------------------------------------------------------------------------------------------------------
+
+def page_notes(notes):
+    """{scan page: {n: text}}, with each page's "+" lines added to the last note of the page before."""
+    out = {}
+    for p in sorted(notes):
+        out.setdefault(p, {})
+        for x in notes[p]:
+            if x.startswith("+ "):
+                q = max((k for k in out if k < p and out[k]), default=None)
+                if q is None:
+                    sys.exit(f"notes.md: page {p} carries on a note, but no page before it has one")
+                last = max(out[q])
+                out[q][last] += " " + x[2:]
+            else:
+                m = re.match(r"(\d+) (.*)", x, re.S)
+                out[p][int(m.group(1))] = m.group(2)
+    return out
+
+
+class Notes:
+    """A section's notes, numbered in order through the section; refs() makes the references."""
+
+    def __init__(self, notes):
+        self.notes, self.used, self.page = notes, [], None
+
+    def ref(self, n):
+        p = self.page
+        if n not in self.notes.get(p, {}):
+            sys.exit(f"scan page {p}: reference {n} but no such note")
+        if (p, n) in self.used:                  # the book refers to one note twice (p. 221)
+            k = self.used.index((p, n)) + 1
+            return (f'<a class="fn-ref" href="#note{k}" epub:type="noteref" role="doc-noteref">'
+                    f'<sup>{k}</sup></a>')
+        self.used.append((p, n))
+        k = len(self.used)
+        return (f'<a class="fn-ref" id="ref{k}" href="#note{k}" epub:type="noteref" role="doc-noteref">'
+                f'<sup>{k}</sup></a>')
+
+    def html(self, first, last):
+        missing = [(p, n) for p in range(first, last + 1) for n in self.notes.get(p, {}) if (p, n) not in self.used]
+        if missing:
+            sys.exit(f"notes without a reference: {missing}")
+        if not self.used:
+            return ""
+        asides = []
+        for k, (p, n) in enumerate(self.used, 1):
+            t = typeset(self.notes[p][n])
+            asides.append(f'<aside class="footnote" epub:type="footnote" role="doc-footnote" id="note{k}"><p>'
+                          f'<a class="fn-back" href="#ref{k}" title="Back to the text">{k}</a> {t} '
+                          f'<span class="fn-page">(p. {page_label(p)})</span></p></aside>')
+        return ('<section class="footnotes" epub:type="footnotes" role="doc-endnotes">'
+                '<h2 class="footnotes-heading">Notes</h2>' + "\n".join(asides) + "</section>")
+
+
+def render(blocks, notes, level=2):
+    """XHTML for blocks; each mark becomes a reference to its note, numbered through the section."""
+    out = []
+
+    def ts(s, pdf):
+        # a mark refers to a note of the page it stands on: follow the page markers through the text
+        parts = re.split(r"(\x03[^\x04]+\x04)", s)
+        page, done = pdf, []
+        for part in parts:
+            m = re.fullmatch(r"\x03([^\x04]+)\x04", part)
+            if m:
+                page = label_pdf(m.group(1))
+                done.append(part)
+                continue
+            notes.page = page
+            done.append(re.sub(r"\s*\$ \^\{(\d+)\} \$", lambda mm: "\x06" + notes.ref(int(mm.group(1))) + "\x07",
+                               part))
+        t = typeset("".join(done))
+        return re.sub(r"\x06(.*?)\x07", lambda m: html.unescape(m.group(1)), t)
+
+    first_para = True
+    for b in blocks:
+        if b.kind == "para":
+            cls = b.cls
+            text = b.text
+            if first_para:
+                text = re.sub(r"^((?:\x03[^\x04]*\x04)?)(.*)", lambda m: m.group(1) + opening_caps(m.group(2)), text,
+                              flags=re.S)
+                cls = "first"
+            first_para = False
+            out.append(f'<p{f" class=\"{cls}\"" if cls else ""}>{ts(text, b.pdf)}</p>')
+        elif b.kind == "verse":
+            base = min(i for _, i, _ in b.lines)
+            rows = []
+            for k, (l, ind, stanza) in enumerate(b.lines):
+                cls = ["line"] + (["indent"] if ind > base + 0.02 else []) + (["stanza"] if stanza and k else [])
+                rows.append(f'<p class="{" ".join(cls)}">{ts(l, b.pdf)}</p>')
+            out.append('<div class="poem">' + "".join(rows) + "</div>")
+        elif b.kind == "number":
+            out.append(f'<h{level + 1} class="section-number">{ts(b.text, b.pdf)}</h{level + 1}>')
+            first_para = True
+        elif b.kind == "display":
+            out.append(f'<p class="display">{ts(b.text, b.pdf)}</p>')
+        else:
+            t = re.sub(r"^((?:\x03[^\x04]*\x04)?)(.*)", lambda m: m.group(1) + title_case(m.group(2)), b.text,
+                       flags=re.S)
+            out.append(f'<h{level + 1} class="subheading">{ts(t, b.pdf)}</h{level + 1}>')
+            first_para = True
+    return out
+
+
+def label_pdf(label):
+    if label in ROMAN:
+        return ROMAN.index(label) + 3
+    return int(label) + 22
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Documents
+# ---------------------------------------------------------------------------------------------------------------
+
+def page_doc(title, body):
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <title>{html.escape(title)}</title>
+  <link rel="stylesheet" type="text/css" href="style.css"/>
+</head>
+<body>
+{body}
+</body>
+</html>
+"""
+
+
+def header(h, kicker=None, level=1, marks=""):
+    return (f'<div class="chapter-header">{marks}' + (f'<p class="chapter-kicker">{kicker}</p>' if kicker else "")
+            + f'<h{level} class="chapter-title">{h}</h{level}>'
+            + '<p class="chapter-fleuron" aria-hidden="true">❦</p></div>')
+
+
+def epigraph_html(p, pages):
+    """An epigraph page: its quotation, then the source, right."""
+    paras = [x for x in clean_page(p, pages[p]) if not x.startswith("#")]
+    rows = []
+    for k, x in enumerate(paras):
+        last = k == len(paras) - 1 or (k == len(paras) - 2 and len(paras[-1]) < 60)
+        source = k > 0 and len(x) < 60 and not re.match(r"[“\"]", x)
+        rows.append(f'<p class="{"epigraph-attr" if source else ""}">{typeset(x)}</p>')
+    return '<div class="epigraph">' + "".join(rows) + "</div>"
+
+
+class Section:
+    def __init__(self, first, kind, part, number, title):
+        self.first, self.kind, self.part, self.number, self.title = first, kind, part, number, title
+        self.file = (f"part{part}-ch{number.lower()}.xhtml" if kind == "chapter"
+                     else re.sub(r"[^a-z0-9]+", "-", title.lower()).strip("-") + ".xhtml")
+        self.start = page_label(first)
+
+
+def chapter_doc(sec, last, pages, notes):
+    marks = pb(page_label(sec.first)) if page_label(sec.first) else ""
+    head = ""
+    if sec.kind == "chapter":
+        head = header(typeset(sec.title), f"Chapter {sec.number}", marks=marks)
+    else:
+        head = header(typeset(sec.title), marks=marks)
+        if sec.first in SUBTITLES:
+            head = head.replace('</h1>', f'</h1><p class="chapter-subtitle">{typeset(SUBTITLES[sec.first])}</p>')
+    blocks = section_blocks(sec.first, last, pages)
+    if blocks and pages.get(sec.first) and blocks[0].text.startswith(f"\x03{page_label(sec.first)}\x04"):
+        blocks[0].text = blocks[0].text[len(f"\x03{page_label(sec.first)}\x04"):]
+    elif blocks and blocks[0].kind == "verse":
+        l0, i0, s0 = blocks[0].lines[0]
+        blocks[0].lines[0] = (re.sub(r"^\x03[^\x04]*\x04", "", l0), i0, s0)
+    summary = ""
+    if sec.kind == "chapter" and blocks and blocks[0].kind == "para":
+        summary = f'<p class="chapter-summary">{typeset(blocks.pop(0).text)}</p>'
+    n = Notes(notes)
+    body = render(blocks, n)
+    return page_doc(sec.title, head + summary + "\n".join(body) + n.html(sec.first, last)), len(n.used)
+
+
+def part_doc(part, pages):
+    num, title, tp, ep = PARTS[part]
+    return page_doc(f"Part {num}: {title}",
+                    f'<div class="part-header solo">{pb(page_label(tp))}<p class="part-number">Part {num}</p>'
+                    f'<h1 class="part-title">{title}</h1></div>{pb(page_label(ep))}' + epigraph_html(ep, pages))
+
+
+def title_page():
+    return page_doc("Mysticism", f"""<div class="title-page" epub:type="titlepage">
+  <p class="edition-tag">Twelfth Edition, 1930 · Reader’s Edition</p>
+  <h1 class="book-title">Mysticism</h1>
+  <p class="book-subtitle">A Study in the Nature and Development of Man’s Spiritual Consciousness</p>
+  <hr class="ornament-rule"/>
+  <p class="book-by">By</p>
+  <p class="book-author">Evelyn Underhill</p>
+  <p class="colophon-small">New York: E. P. Dutton and Company Inc. · Twelfth Edition, Revised, 1930</p>
+  <p class="colophon-small">Reader’s Edition {EDITION} · Prepared by {EDITOR}</p>
+</div>""")
+
+
+def dedication_page(pages):
+    return page_doc("Dedication", '<div class="dedication-page"><p class="centre">'
+                    '<i>In honorem omnium animarum mysticarum</i></p></div>'
+                    + '<div class="epigraph-page">' + epigraph_html(8, pages) + "</div>")
+
+
+def contents_page(sections):
+    rows = ['<ul class="toc-list">']
+    part = None
+    for s in sections:
+        if s.part != part and s.part:
+            num, title, tp, _ = PARTS[s.part]
+            rows.append(f'</ul><h2 class="toc-group"><a href="part{s.part}.xhtml">Part {num}: {title}</a></h2>'
+                        '<ul class="toc-list">')
+        elif s.part != part:
+            rows.append('</ul><ul class="toc-list">')
+        part = s.part
+        name = f"{s.number}. {typeset(s.title)}" if s.number else typeset(s.title)
+        rows.append(f'<li><a href="{s.file}">{name}</a> <span class="toc-pg">p. {s.start}</span></li>')
+    rows.append('</ul><h2 class="toc-group">Reader’s Edition</h2><ul class="toc-list">'
+                '<li><a href="about.xhtml">About This Edition</a></li></ul>')
+    return page_doc("Contents", header("Contents") + pb("xvii") + "\n".join(rows) + pb("xviii"))
+
+
+def nav_doc(sections, page_targets):
+    toc = ['<li><a href="title.xhtml">Title Page</a></li>', '<li><a href="dedication.xhtml">Dedication</a></li>',
+           '<li><a href="contents.xhtml">Contents</a></li>']
+    i = 0
+    while i < len(sections):
+        s = sections[i]
+        if s.part:
+            group = [c for c in sections if c.part == s.part]
+            num, title, _, _ = PARTS[s.part]
+            toc.append(f'<li><a href="part{s.part}.xhtml">Part {num}: {title}</a><ol>'
+                       + "".join(f'<li><a href="{c.file}">{c.number}. {typeset(c.title)}</a></li>' for c in group)
+                       + "</ol></li>")
+            i += len(group)
+        else:
+            toc.append(f'<li><a href="{s.file}">{typeset(s.title)}</a></li>')
+            i += 1
+    toc.append('<li><a href="about.xhtml">About This Edition</a></li>')
+    plist = "\n".join(f'<li><a href="{f}#p{l}">{l}</a></li>' for l, f in page_targets)
+    first = next(s.file for s in sections if s.part)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" xml:lang="en" lang="en">
+<head><meta charset="UTF-8"/><title>Contents</title><link rel="stylesheet" type="text/css" href="style.css"/></head>
+<body>
+<nav epub:type="toc" id="toc"><h1>Contents</h1><ol>
+{chr(10).join(toc)}
+</ol></nav>
+<nav epub:type="page-list" id="page-list" hidden="hidden"><h1>Pages</h1><ol>
+{plist}
+</ol></nav>
+<nav epub:type="landmarks" id="landmarks" hidden="hidden"><h1>Landmarks</h1><ol>
+<li><a epub:type="titlepage" href="title.xhtml">Title Page</a></li>
+<li><a epub:type="toc" href="contents.xhtml">Contents</a></li>
+<li><a epub:type="bodymatter" href="part1.xhtml">Part One</a></li>
+</ol></nav>
+</body>
+</html>
+"""
+
+
+def edition_credit():
+    return (f'<h2 class="section-heading">This Edition</h2>'
+            f'<p class="first">Reader’s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+            f'<p>The latest version, the scan it was made from and the scripts that build it are at '
+            f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
+
+
+ABOUT = ROOT / "proofreading" / "about.html"
+
+
+def about_page():
+    body = ABOUT.read_text(encoding="utf-8") if ABOUT.exists() else ""
+    return page_doc("About This Edition", header("About This Edition") + body + edition_credit())
+
+
+def opf(files, images):
+    modified = datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
+    items = ['<item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>',
+             '<item id="css" href="style.css" media-type="text/css"/>']
+    for f in files:
+        items.append(f'<item id="x-{Path(f).stem}" href="{f}" media-type="application/xhtml+xml"/>')
+    for img in images:
+        props = ' properties="cover-image"' if img == "cover.jpg" else ""
+        items.append(f'<item id="img-{Path(img).stem}" href="images/{img}" media-type="image/jpeg"{props}/>')
+    spine = "\n".join(f'<itemref idref="x-{Path(f).stem}"/>' for f in files)
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="bookid" xml:lang="en">
+<metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+<dc:identifier id="bookid">{BOOK_ID}</dc:identifier>
+<dc:title>Mysticism</dc:title>
+<dc:creator>Evelyn Underhill</dc:creator>
+<dc:contributor id="editor">{EDITOR}</dc:contributor>
+<meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
+<dc:language>en</dc:language>
+<dc:date>1930</dc:date>
+<dc:publisher>Reader's Edition</dc:publisher>
+<dc:description>A Study in the Nature and Development of Man's Spiritual Consciousness. The twelfth edition, revised (1930), rebuilt from a scan of the Dutton printing, keeping its page numbers, with its footnotes linked.</dc:description>
+<dc:source>https://archive.org/details/mysticism0000evel_s2q6</dc:source>
+<meta property="dcterms:modified">{modified}</meta>
+<meta property="schema:accessMode">textual</meta>
+<meta property="schema:accessModeSufficient">textual</meta>
+<meta property="schema:accessibilityFeature">structuralNavigation</meta>
+<meta property="schema:accessibilityFeature">printPageNumbers</meta>
+<meta property="schema:accessibilityHazard">none</meta>
+<meta property="schema:accessibilitySummary">Headings, linked notes, and the printed page numbers.</meta>
+<meta property="pageBreakSource">Mysticism, E. P. Dutton, New York, twelfth edition, 1930</meta>
+</metadata>
+<manifest>
+{chr(10).join(items)}
+</manifest>
+<spine>
+{spine}
+</spine>
+</package>
+"""
+
+
+def main():
+    pages, raw_notes = load()
+    for t in pages.values():
+        VOCAB.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*", t))
+    notes = page_notes(raw_notes)
+    sections = [Section(*s) for s in SECTIONS]
+    starts = [s.first for s in sections]
+
+    docs = {}
+    if COVER.exists():
+        docs["cover.xhtml"] = page_doc("Cover", '<div class="cover"><img src="images/cover.jpg" alt="Cover"/></div>')
+    docs["title.xhtml"] = title_page()
+    docs["dedication.xhtml"] = dedication_page(pages)
+    docs["contents.xhtml"] = ""
+    nnotes = 0
+    for k, s in enumerate(sections):
+        if s.part and (k == 0 or sections[k - 1].part != s.part):
+            docs[f"part{s.part}.xhtml"] = part_doc(s.part, pages)
+        last = LAST_PAGE.get(s.first, (starts[k + 1] - 1) if k + 1 < len(starts) else 526)
+        if s.part == 1 and s.number == "VII":
+            last = 186
+        docs[s.file], n = chapter_doc(s, last, pages, notes)
+        nnotes += n
+    if sum(len(v) for v in notes.values()) != nnotes:
+        sys.exit(f"{nnotes} notes referred to, but notes.md has {sum(len(v) for v in notes.values())}")
+    docs["contents.xhtml"] = contents_page(sections)
+    docs["about.xhtml"] = about_page()
+
+    page_targets = []
+    for f, x in docs.items():
+        page_targets += [(l, f) for l in re.findall(r'<span class="pb" id="p([^"]+)"', x)]
+    order = {l: i for i, l in enumerate([*ROMAN, *map(str, range(1, 600))])}
+    page_targets.sort(key=lambda t: order[t[0]])
+    if len({l for l, _ in page_targets}) != len(page_targets):
+        dup = sorted({l for l, _ in page_targets if sum(1 for m, _ in page_targets if m == l) > 1}, key=order.get)
+        sys.exit(f"page markers in the book twice: {dup}")
+
+    files = list(docs)
+    images = ["cover.jpg"] if COVER.exists() else []
+    OUT.parent.mkdir(exist_ok=True)
+    tmp = OUT.with_suffix(".tmp.epub")
+    with zipfile.ZipFile(tmp, "w") as z:
+        z.writestr(zipfile.ZipInfo("mimetype"), "application/epub+zip", compress_type=zipfile.ZIP_STORED)
+        z.writestr("META-INF/container.xml", """<?xml version="1.0" encoding="UTF-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+<rootfiles><rootfile full-path="OEBPS/package.opf" media-type="application/oebps-package+xml"/></rootfiles>
+</container>
+""", compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/package.opf", opf(files, images), compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/nav.xhtml", nav_doc(sections, page_targets), compress_type=zipfile.ZIP_DEFLATED)
+        z.writestr("OEBPS/style.css", CSS.read_text(encoding="utf-8"), compress_type=zipfile.ZIP_DEFLATED)
+        for f, d in docs.items():
+            z.writestr(f"OEBPS/{f}", d, compress_type=zipfile.ZIP_DEFLATED)
+        if COVER.exists():
+            z.write(COVER, "OEBPS/images/cover.jpg", compress_type=zipfile.ZIP_STORED)
+    tmp.replace(OUT)
+    print(f"Built {OUT.relative_to(ROOT)} ({OUT.stat().st_size / 1e6:.1f} MB): {len(sections)} sections, "
+          f"{nnotes} notes, {len(page_targets)} page markers")
+
+
+if __name__ == "__main__":
+    main()

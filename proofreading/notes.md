@@ -1166,6 +1166,8 @@
 
 <!-- Page 229 -->
 
++ "Theologia Germanica," cap. v.
+
 1 “Theologia Germanica,” cap. v.
 
 2 Ennead vi. 9.
@@ -1995,6 +1997,8 @@
 2 Par. xxx. 61–128. Compare p. 286.
 
 <!-- Page 363 -->
+
++ ‘Par. xxxiii. 52–63, 76–81, 97–105. “My vision, becoming purified, entered deeper and deeper into the ray of that Supernal Light which in itself is true. Thenceforth my vision was greater than our language, which fails such a sight; and memory too fails before such excess. As he who sees in a dream, and after the dream is gone the impression or emotion remains, but the rest returns not to the mind, such am I; for nearly the whole of my vision fades, and yet there still wells within my heart the sweetness born therefrom. . . . I think that by the keenness of the living ray which I endured I had been lost, had I once turned my eyes aside. And I remember that for this I was the bolder so long to sustain my gaze, as to unite it with the Power Infinite. . . . Thus did my mind, wholly in suspense, gaze fixedly, immovable and intent, ever enkindled by its gazing. In the presence of that Light one becomes such, that never could one consent to turn from it to any other sight. Because the Good, which is the object of the will, is therein wholly gathered; and outside of this, that is defective which therein is perfect.”
 
 1 Par. xxxiii. 52–63, 76–81, 97–105. “My vision, becoming purified, entered deeper and deeper into the ray of that Supernal Light which in itself is true. Thenceforth my vision was greater than our language, which fails such a sight; and memory too fails before such excess. As he who sees in a dream, and after the dream is gone the impression or emotion remains, but the rest returns not to the mind, such am I; for nearly the whole of my vision fades, and yet there still wells within my heart the sweetness born therefrom. . . . I think that by the keenness of the living ray which I endured I had been lost, had I once turned my eyes aside. And I remember that for this I was the bolder so long to sustain my gaze, as to unite it with the Power Infinite. . . . Thus did my mind, wholly in suspense, gaze fixedly, immovable and intent, ever enkindled by its gazing. In the presence of that Light one becomes such, that never could one consent to turn from it to any other sight. Because the Good, which is the object of the will, is therein wholly gathered; and outside of this, that is defective which therein is perfect.”
 

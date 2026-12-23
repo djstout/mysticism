@@ -48,6 +48,9 @@ PROOFREADING = [
     (348, "Adorable Artist.” 1\n", "Adorable Artist.” $ ^{1} $\n"),
     (350, "Freedom meet.” 1\n", "Freedom meet.” $ ^{1} $\n"),
     (368, "lovers lose themselves.” 1\n", "lovers lose themselves.” $ ^{1} $\n"),
+    (363, "Angela of Foligno\n\nThus, in a striking passage of her revelations, Angela of Foligno", "Angela of Foligno"),
+    (448, "writes, in one of 1 Jalalu 'd Din, \"The Festival of Spring\" (Hastie's translation, p. 10).",
+          "writes, in one of"),      # note 1 is set into the text
     (110, "between a\n\n $ ^{1} $ They", "between a\n\n1 They"),     # note 1's number, not a mark
 ]
 
@@ -114,7 +117,9 @@ MARKS = [
 BODY = [
     (61, "We have seen that the mystical experience"),
     (63, "Over and over again—as Being and Becoming"),
+    (229, "en spirito de libertate"),
     (307, "(a) In the symbolic form"),
+    (363, "Thus, in a striking passage"),
     (362, "e cede la memoria"),
     (396, "recere en abondanza"),
     (428, "Observe here, under"),

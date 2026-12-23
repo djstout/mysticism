@@ -349,7 +349,12 @@ def main():
             problems.append(f"marks in the text {refs}, notes {list(final)}")
         if problems:
             check.append(f"- page {p} (p. {p - 22 if p > 22 else '?'}): " + "; ".join(problems))
-        text_out += [f"<!-- Page {p} -->", "", body[p], ""]
+        # every mark in one form, "$ ^{n} $", where the page has that note
+        def one_form(m):
+            n = int(m.group(1) or SUP.get(m.group(2) or "", 0) or m.group(3))
+            return f" $ ^{{{n}}} $" if n in final else m.group()
+        norm = REF.sub(one_form, body[p])
+        text_out += [f"<!-- Page {p} -->", "", re.sub(r"\s+(?= \$ \^)", "", norm), ""]
         if final or plus:
             out += [f"<!-- Page {p} -->", ""]
             out += [f"+ {t}\n" for t in plus]
