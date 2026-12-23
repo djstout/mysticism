@@ -188,6 +188,10 @@ NOTES = [
             "life. His remarks are even more applicable to the drastic rearrangement of personality which takes "
             "place in the case of the mystic, whose spiritual life is more intense than that of other men."),
     (110, 3, "P. 181."),
+    # p. 97: ScanRead lost the note's last sentence, set as a paragraph of its own
+    (119, 1, "“La gloria di colui che tutto move\x0eper l’universo penetra, e resplende\x0ein una parte più e meno "
+             "altrove” (Par. i. 1–3).\x0eThe theological ground-plan of the Cantica is epitomized in this "
+             "introductory verse."),
     (180, 2, "“Rituel de la Haute Magie,” p. 71."),
     (193, 1, "Quoted by R. A. Nicholson, “The Mystics of Islam,” p. 168."),
     (194, 1, "“Études sur le Mysticisme,” p. 235."),

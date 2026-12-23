@@ -111,3 +111,19 @@ the build fixes them.
 In the build: renumber ScanRead's notes by the page's reference marks, drop ScanRead's broken copies where the
 issues list says so, join `+ ` continuations to the last note of the page before, and take pp. xi and xviii from
 the DLI scan.
+
+## Status (2026-12-23)
+
+Built and proofread; ready for release 1.0.
+
+- Text: the worklist (`find_ocr_errors.py`) has no disagreements; its other lists are checked
+  (`proofreading/book-errors.md`). `find_dropped_text.py` found one lost sentence (p. 97, a note), restored.
+- pp. xi and xviii: p. xi as read agrees word for word with the Methuen 1930 (DLI) text, so the DLI scan was not
+  needed; p. xviii is the contents, which the edition rebuilds.
+- Notes: 910, linked both ways. Index: 2,883 links. Bibliography: read from the line geometry
+  (`read_bibliography.py`), Parts I–IV.
+- Italics: from the slant of every word (`read_slant.py`, `find_italics.py`); all candidates checked by eye on the
+  scan (`proofreading/italics.md`).
+- Small print: the prose quotations are in the body type; only the synopses and verse are smaller
+  (`proofreading/small-print.md`).
+- Checks: `check_epub.py` clean, EPUBCheck 0 errors 0 warnings. PDF: 733 pages.

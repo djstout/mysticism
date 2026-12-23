@@ -524,7 +524,7 @@
 
 <!-- Page 119 -->
 
-1 "La gloria di colui che tutto moveper l'universo penetra, e resplende in una parte più e meno altrove" (Par. i. 1-3).
+1 “La gloria di colui che tutto moveper l’universo penetra, e resplendein una parte più e meno altrove” (Par. i. 1–3).The theological ground-plan of the Cantica is epitomized in this introductory verse.
 
 2 “Summa Contra Gentiles,” l. iv. cap. i. (Rickaby’s translation).
 
