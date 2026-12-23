@@ -51,6 +51,12 @@ PROOFREADING = [
     (363, "Angela of Foligno\n\nThus, in a striking passage of her revelations, Angela of Foligno", "Angela of Foligno"),
     (448, "writes, in one of 1 Jalalu 'd Din, \"The Festival of Spring\" (Hastie's translation, p. 10).",
           "writes, in one of"),      # note 1 is set into the text
+    (199, "the  $ n $th degree", "the nth degree"),
+    (231, "\n\n. \" 'I have never had ill luck.'", "\n\n\"'I have never had ill luck.'"),
+    (232, "“ ‘Where is your kingdom?’\n\n“‘Where is your kingdom?’", "“ ‘Where is your kingdom?’"),     # doubled
+    (232, "“‘What brought you to this perfection?’\n\n\" 'What brought you to this perfection?'",
+          "“‘What brought you to this perfection?’"),
+    (360, "\n\nddly enough, it is", "\n\nOddly enough, it is"),
     (110, "between a\n\n $ ^{1} $ They", "between a\n\n1 They"),     # note 1's number, not a mark
 ]
 

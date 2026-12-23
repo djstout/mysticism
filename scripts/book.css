@@ -584,17 +584,6 @@ table.four-forms tbody th {
   hyphens: none;
 }
 
-/* Cosmic Consciousness */
-@font-face {
-  font-family: "UnifrakturMaguntia";
-  src: url("fonts/UnifrakturMaguntia.ttf");
-}
-/* p. 82: the voice from heaven, set in blackletter in the book */
-span.blackletter {
-  font-family: "UnifrakturMaguntia", "Old English Text MT", serif;
-  font-size: 1.08em;
-}
-
 /* The book's three sizes of type: the text; extracts, in smaller type; comments set beside the extracts, smaller
    still, here set in from the margin under a rule */
 p.extract, div.poem.extract {

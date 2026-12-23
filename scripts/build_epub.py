@@ -12,6 +12,7 @@ Page numbers: the `<!-- Page N -->` markers are pages of the scan PDF. The print
 title (scan 23, p. 1) to the index; the prefaces and contents (scans 9-20) are pp. vii-xviii.
 """
 import html
+import difflib
 import re
 import sys
 import uuid
@@ -79,7 +80,7 @@ SECTIONS = [
     (475, "end", None, None, "Appendix"),
     (497, "end", None, None, "Bibliography"),
 ]
-LAST_PAGE = {14: 17, 171: 186, 435: 465, 497: 526}       # where the next section does not start the next page
+LAST_PAGE = {14: 18, 171: 186, 435: 465, 497: 526}       # where the next section does not start the next page
 SUBTITLES = {475: "A Historical Sketch of European Mysticism from the Beginning of the Christian Era to the Death "
                   "of Blake"}
 
@@ -113,7 +114,7 @@ def plain_head(x):
 
 
 def is_folio(x):
-    return bool(re.fullmatch(r"#*\s*(\d{1,3}|[ivxlc]{1,6})\s*", x))
+    return bool(re.fullmatch(r"#*\s*(\d{1,3}|[ivxlc]{1,6}|(?=[\dIl]*\d)[\dIl]{2,3})\s*", x))
 
 
 def clean_page(p, body):
@@ -153,7 +154,7 @@ def double_quotes(s):
     for m in re.finditer(r' *["“”] *', s):
         before, after = s[:m.start()], s[m.end():m.end() + 1]
         spaced_before = m.group().startswith(" ") or not before or before[-1] in "(—[\x04‘"
-        spaced_after = m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03\x05"
+        spaced_after = m.group().endswith(" ") or not after or after in ".,;:!?)]—\x03\x05\x06"
         if "“" in m.group() or "”" in m.group():
             opening = "“" in m.group()
         elif spaced_before and not spaced_after:
@@ -244,9 +245,51 @@ VERSE_INDENT = 0.11       # a single line set in by more than this is verse
 STANZA_GAP = 1.6          # a gap above a verse line of more than this many line pitches begins a stanza
 
 
+def norm(s):
+    return re.sub(r"[^a-z]", "", MARK.sub("", s).lower())
+
+
+def printed_lines(p, q, x):
+    """A verse paragraph cut where its printed lines end: ScanRead sometimes runs a poem's lines together.
+    The cuts are found by counting letters, so a misread word or two does not matter."""
+    x = re.sub(r"\s*\n\s*", VERSE_LINE, x.strip())
+    if VERSE_LINE in x or len(q.lines) < 2:
+        return x
+    count = lambda s: len(re.findall(r"[^\W\d_]", MARK.sub("", re.sub("\x01\\d+\x01", "", s))))
+    sizes = [count(layout.hocr()[p][i]["text"]) for i in q.lines]
+    total = count(x)
+    if not total or abs(sum(sizes) - total) > 0.08 * total:
+        return x
+    glued = re.sub(r"\s*\$ \^\{(\d+)\} \$", lambda m: "\x01" + m.group(1) + "\x01", x)   # a mark stays with its word
+    words, out, line, seen, k = glued.split(), [], [], 0, 0
+    goal = sizes[0]
+    for w in words:
+        line.append(w)
+        seen += count(w)
+        if seen >= goal - 1 and k < len(sizes) - 1:
+            out.append(" ".join(line))
+            line, k = [], k + 1
+            goal += sizes[k]
+    if line:
+        out.append(" ".join(line))
+    return re.sub("\x01(\\d+)\x01", r" $ ^{\1} $", VERSE_LINE.join(out))
+
+
+def repeated(a, b):
+    """Is a, give or take a misread letter, among the last words of b?"""
+    tail = b[-len(a) - 30:]
+    return any(difflib.SequenceMatcher(None, a, tail[i:i + len(a)]).ratio() > 0.85 for i in range(len(tail)))
+
+
 def page_blocks(p, paras):
     """The page's paragraphs with their layout: [(kind, text, layout.Para)]."""
+    # running heads ScanRead put in the middle of the page
+    paras = [x for x in paras if not (x.startswith("#") and plain_head(x) in HEADS)]
     lay = layout.page_layout(p, [MARK.sub("", x) for x in paras])
+    # fragments ScanRead repeated from the end of the paragraph before, matching no printed line
+    keep = [k for k, (x, q) in enumerate(zip(paras, lay))
+            if not (k and not q.lines and len(x) < 40 and repeated(norm(x), norm(paras[k - 1])))]
+    paras, lay = [paras[k] for k in keep], [lay[k] for k in keep]
     tops = [q.top for q in lay if q.top is not None]
     out = []
     for x, q in zip(paras, lay):
@@ -260,14 +303,22 @@ def page_blocks(p, paras):
                 out.append(("display", bare, q))
             else:
                 out.append(("heading", bare, q))
+        elif re.fullmatch(r"(AUDITION|VISION|AUTOMATIC SCRIPT|RECOLLECTION|QUIET|RAPTURE)", x):
+            out.append(("heading", x, q))
         elif VERSE_LINE in x:
             out.append(("verse", x, q))
         elif q.lines and q.single and q.indent > VERSE_INDENT and len(x) < 90:
             out.append(("verse", x, q))
-        elif re.fullmatch(r"(AUDITION|VISION|AUTOMATIC SCRIPT|RECOLLECTION|QUIET|RAPTURE)", x):
-            out.append(("heading", x, q))
+        elif q.lines and q.small and q.indent > 0.15 and q.gap > 0.1 and len(x) < 150:
+            out.append(("verse", x, q))          # lines set centred, as Pascal's Memorial
         else:
             out.append(("para", x, q))
+    # verse in the smaller type, set in less far (Blake, Browning): two or more such lines together
+    near = [q.lines and q.single and q.small and q.indent > 0.052 and len(x) < 110 for _, x, q in out]
+    for k in range(len(out)):
+        if out[k][0] == "para" and near[k] and ((k and near[k - 1]) or (k + 1 < len(out) and near[k + 1])):
+            out[k] = ("verse",) + out[k][1:]
+    out = [(kind, printed_lines(p, q, x) if kind == "verse" else x, q) for kind, x, q in out]
     return out, (sorted(b - a for a, b in zip(tops, tops[1:]) if b > a) or [0.03])[len(tops) // 3 if tops else 0]
 
 
@@ -275,13 +326,16 @@ def section_blocks(first, last, pages, heading_drop=True):
     """The blocks of scan pages first..last; the headings at the top of the first page are left out."""
     blocks = []
     for p in range(first, last + 1):
-        if p not in pages:
-            continue
-        paras = clean_page(p, pages[p])
+        paras = clean_page(p, pages.get(p, ""))
         if p == first and heading_drop:
             while paras and (paras[0].startswith("#") or re.fullmatch(r"CHAPTER [IVX]+", paras[0])):
                 paras.pop(0)
         if not paras:
+            if page_label(p) and blocks and blocks[-1].kind == "verse":
+                t, ind, st = blocks[-1].lines[-1]
+                blocks[-1].lines[-1] = (t + f"\x03{page_label(p)}\x04", ind, st)
+            elif page_label(p) and blocks:
+                blocks[-1].text += f"\x03{page_label(p)}\x04"        # a blank page
             continue
         items, pitch = page_blocks(p, paras)
         marker = f"\x03{page_label(p)}\x04" if page_label(p) else ""
@@ -301,8 +355,12 @@ def section_blocks(first, last, pages, heading_drop=True):
                 for l in lines[1:]:
                     last_b.lines.append((l, q.indent, False))
             elif kind == "para":
-                cont = (last_b is not None and last_b.kind == "para" and q.lines and q.indent < PARA_INDENT
-                        and not re.match(r"\d+\. |\([a-z0-9]\) ", x))
+                mid = last_b is not None and last_b.kind == "para" and (
+                    re.match(r"[a-z]", x) or not re.search(r"[.!?:”’\"'—]\s*$", MARK.sub("", last_b.text)))
+                cont = (last_b is not None and last_b.kind == "para" and q.lines
+                        and (q.indent < PARA_INDENT or (k == 0 and mid and q.indent < 0.04))
+                        and not re.match(r"\d+\. |\([a-z0-9]\) ", x)
+                        and not (re.match(r"[“\"‘']", x) and not mid))   # a new speech after a full stop
                 if last_b is not None and last_b.kind == "para" and k == 0 and not q.lines:
                     cont = not re.search(r"[.!?:”’\"]\s*$", MARK.sub("", last_b.text))
                 if cont:
@@ -371,7 +429,10 @@ class Notes:
             return ""
         asides = []
         for k, (p, n) in enumerate(self.used, 1):
-            t = typeset(self.notes[p][n])
+            # a word ScanRead left broken at a line end ("dis- position")
+            note = re.sub(r"\b([A-Za-z]+)- ([a-z]+)\b", lambda m: m.group(1) + m.group(2)
+                          if (m.group(1) + m.group(2)).lower() in VOCAB else m.group(), self.notes[p][n])
+            t = typeset(note)
             asides.append(f'<aside class="footnote" epub:type="footnote" role="doc-footnote" id="note{k}"><p>'
                           f'<a class="fn-back" href="#ref{k}" title="Back to the text">{k}</a> {t} '
                           f'<span class="fn-page">(p. {page_label(p)})</span></p></aside>')
@@ -386,7 +447,7 @@ def render(blocks, notes, level=2):
     def ts(s, pdf):
         # a mark refers to a note of the page it stands on: follow the page markers through the text
         parts = re.split(r"(\x03[^\x04]+\x04)", s)
-        page, done = pdf, []
+        page, done, links = pdf, [], []
         for part in parts:
             m = re.fullmatch(r"\x03([^\x04]+)\x04", part)
             if m:
@@ -394,10 +455,12 @@ def render(blocks, notes, level=2):
                 done.append(part)
                 continue
             notes.page = page
-            done.append(re.sub(r"\s*\$ \^\{(\d+)\} \$", lambda mm: "\x06" + notes.ref(int(mm.group(1))) + "\x07",
-                               part))
+            def link(mm):
+                links.append(notes.ref(int(mm.group(1))))
+                return f"\x06{len(links) - 1}\x07"
+            done.append(re.sub(r"\s*\$ \^\{(\d+)\} \$", link, part))
         t = typeset("".join(done))
-        return re.sub(r"\x06(.*?)\x07", lambda m: html.unescape(m.group(1)), t)
+        return re.sub(r"\x06(\d+)\x07", lambda m: links[int(m.group(1))], t)
 
     first_para = True
     for b in blocks:
@@ -425,6 +488,7 @@ def render(blocks, notes, level=2):
         else:
             t = re.sub(r"^((?:\x03[^\x04]*\x04)?)(.*)", lambda m: m.group(1) + title_case(m.group(2)), b.text,
                        flags=re.S)
+            t = re.sub(r"^((?:\x03[^\x04]*\x04)?)I\. ", r"\g<1>1. ", t)        # "I. Detachment": the figure 1
             out.append(f'<h{level + 1} class="subheading">{ts(t, b.pdf)}</h{level + 1}>')
             first_para = True
     return out
@@ -462,17 +526,6 @@ def header(h, kicker=None, level=1, marks=""):
             + '<p class="chapter-fleuron" aria-hidden="true">❦</p></div>')
 
 
-def epigraph_html(p, pages):
-    """An epigraph page: its quotation, then the source, right."""
-    paras = [x for x in clean_page(p, pages[p]) if not x.startswith("#")]
-    rows = []
-    for k, x in enumerate(paras):
-        last = k == len(paras) - 1 or (k == len(paras) - 2 and len(paras[-1]) < 60)
-        source = k > 0 and len(x) < 60 and not re.match(r"[“\"]", x)
-        rows.append(f'<p class="{"epigraph-attr" if source else ""}">{typeset(x)}</p>')
-    return '<div class="epigraph">' + "".join(rows) + "</div>"
-
-
 class Section:
     def __init__(self, first, kind, part, number, title):
         self.first, self.kind, self.part, self.number, self.title = first, kind, part, number, title
@@ -502,6 +555,35 @@ def chapter_doc(sec, last, pages, notes):
     n = Notes(notes)
     body = render(blocks, n)
     return page_doc(sec.title, head + summary + "\n".join(body) + n.html(sec.first, last)), len(n.used)
+
+
+EPIGRAPHS = {
+    8: [("verse", "Lume è lassù, che visibile face\x0elo Creatore a quella creatura\x0eche solo in lui vedere ha la "
+                  "sua pace."), ("source", "Par. xxx. 100"),
+        ("text", None), ("source", "Ruysbroeck"), ("text", None), ("source", "Rudolph Eucken")],
+    24: [("text", None), ("source", "Coventry Patmore, “The Rod, the Root, and the Flower”")],
+    188: [("verse", None), ("source", "Blake, “Jerusalem.”")],
+}
+
+
+def epigraph_html(p, pages):
+    """An epigraph page, as EPIGRAPHS sets it; None takes the text from the page, in order."""
+    paras = [x for x in clean_page(p, pages[p]) if not x.startswith("#")]
+    quotes = [x for x in paras if re.match(r"[“\"]", x)]
+    verse_q = [x for x in paras if re.match(r"[“\"]", x) or (quotes and False)]
+    rows = []
+    for kind, t in EPIGRAPHS[p]:
+        if t is None and kind == "text":
+            t = quotes.pop(0)
+        elif t is None:                          # verse: the quoted line and those after it, up to the source
+            i = paras.index(quotes.pop(0))
+            lines = [paras[i]]
+            while i + 1 < len(paras) and not paras[i + 1].isupper() and not re.match(r"[A-Z]{3}", paras[i + 1]):
+                i += 1
+                lines.append(paras[i])
+            t = VERSE_LINE.join(lines)
+        rows.append(f'<p class="epigraph-attr">{typeset(t)}</p>' if kind == "source" else f"<p>{typeset(t)}</p>")
+    return '<div class="epigraph">' + "".join(rows) + "</div>"
 
 
 def part_doc(part, pages):
