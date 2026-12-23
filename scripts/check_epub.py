@@ -95,7 +95,7 @@ def main():
         # a paragraph that ends mid-sentence, followed by one starting in lower case: split at a page end
         "split_para": [f"{a[:80]} … | {b[:60]}" for (fa, ca, a), (fb, cb, b) in zip(paras, paras[1:])
                        if fa == fb and "figure" not in ca + cb and "scene-break" not in ca + cb and "display" not in ca
-                       and "line" not in ca + cb and "after-table" not in cb
+                       and "line" not in ca + cb and "after-table" not in cb and "idx-" not in ca + cb
                        and re.search(r"[a-z,]$", a) and b[:1].islower()],
         "unused_images": unused_images,
         "unpaired_footnotes": unpaired,

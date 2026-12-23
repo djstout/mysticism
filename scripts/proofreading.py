@@ -212,3 +212,39 @@ INDEX = [
     (541, "sciousness x", "sciousness"),
     (541, "sense, 56 seq., 70 seq.", "sense, 56 seq., 70 seq.\n1|powers, 63\n1|life, 213"),    # lines the hOCR lost
 ]
+
+
+# The bibliography, as scripts/read_bibliography.py reads it into proofreading/bibliography.md, read against the
+# scan where the readings disagree: (scan, text in one entry of that page, what the page prints, or None to drop the
+# entry). A misprint the edition corrects is marked so; the note on the text lists them.
+BIBLIOGRAPHY = [
+    (497, "Beate Angele", "Beatæ Angelæ"),
+    (501, "sources, qt. lie ee aieh, ae yiat,", "sources, T. I. Paris, 1921."),
+    (502, "Minor The Convivio of Dante. Translated by P. H. Wicksteed. (Temple works, Classics.)",
+          "Minor works.|The Convivio of Dante. Translated by P. H. Wicksteed. (Temple Classics.)"),   # label|text
+    (501, "Text. Lettere.", "Text.|Lettere."),                          # label|text
+    (502, "Text & The Hell of Dante. Edited, with Translation and Notes, by A. J.",
+          "Text & Trans.|The Hell of Dante. Edited, with Translation and Notes, by A. J. Butler. London, 1892."),
+    (502, "Butler. London, 1892.", None),                                # read as an entry of its own
+    (502, "Pevez,", "Perez,"),
+    (505, "eo aeh P.", "Sabatier, P."),
+    (507, "Brow.", "Brou."),
+    (507, "See Part IT.)", "See Part II.)"),
+    (508, "486 JALÁLU'DDĕN RŮMĖ", "JALÁLU’DDĪN RŪMĪ"),
+    (508, "Jaldlu", "Jalálu"),
+    (508, "Lawa’ih: a treatise on Sufiism.", "Lawā’ih: a treatise on Sùfiism."),
+    (509, "ce tesa a Berrueta", "Dominiguez Berrueta"),
+    (509, "The Ee eeion of Revelations", "The Revelation of Revelations"),
+    (509, "The Tree of Faith, London", "The Tree of Faith. London"),
+    (510, "tha Latin", "the Latin"),
+    (510, "Text. | Opere.", "Text.|Opere."),
+    (512, "1 orie lepon of roinus, a dis yonyde guigy.", None),          # show-through from the next page
+    (512, "E�ited", "Edited"),
+    (512, "Thcughts", "Thoughts"),                                       # misprint
+    (514, "Louvian", "Louvain"),                                         # misprint
+    (519, "Otto. Rudolf.", "Otto, Rudolf."),
+    (520, "ror11z.", "1911."),
+    (521, "Cairi,", "Caird,"),
+    (523, "SP aes with", "Republic, with"),
+    (526, "IQII.", "1911."),
+]

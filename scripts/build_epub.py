@@ -674,6 +674,146 @@ def nav_doc(sections, page_targets):
 """
 
 
+BIB_MD = ROOT / "proofreading" / "bibliography.md"   # by scripts/read_bibliography.py
+BIB_FIRST, BIB_LAST = 497, 526
+BIB_INTRO = (       # p. 475 above the first author, set as printed
+    '<p class="bib-parts"><span class="bib-label">Parts.</span> I. The Works and Lives of the Mystics. '
+    'II. General Works on Mysticism. III. Philosophy, Psychology, Theology. IV. Alchemy and Magic.</p>'
+    '<h2 class="bib-part">Part I<br/><span class="bib-part-title">The Works and Lives of the Mystics</span></h2>'
+    '<p class="bib-scheme">1. Texts. 2. Translations. 3. Biographies and Monographs.</p>'
+    '<p class="bib-note"><span class="bib-label">Note.</span> For early lives and legends of all canonized and '
+    'beatified Christian mystics, see <i>Acta Sanctorum Bollandiana</i>, Jan.–Oct. vi. Brussels, 1643–1794; '
+    'Oct. vii.–Nov., Brussels and Paris, 1845–1910. (In progress.)</p>'
+    '<p class="bib-note">See also <i>Dictionnaire de Théologie Catholique</i> for biographies, with '
+    'bibliographical notes.</p>')
+
+
+def bibliography_rows():
+    """The bibliography's entries, [(scan, kind, label, text)], with the corrections of BIBLIOGRAPHY."""
+    from proofreading import BIBLIOGRAPHY
+    rows = [[int(p), k, lab, t, float(ind)] for p, k, lab, ind, t in
+            re.findall(r"^(\d{3}) \| (\w+) \| ([^|]*?) ?\| ([-\d.]+) \| (.*)$", BIB_MD.read_text(encoding="utf-8"), re.M)]
+    for scan, old, new in BIBLIOGRAPHY:
+        hits = [r for r in rows if r[0] == scan and (old == r[3] if new is None else old in r[3])]
+        if len(hits) != 1:
+            sys.exit(f"proofreading.py BIBLIOGRAPHY: {old!r} is in {len(hits)} entries of page {scan}")
+        r = hits[0]
+        if new is None:
+            rows.remove(r)
+            continue
+        if "|" in new:
+            r[2], new = new.split("|", 1)
+        r[3] = r[3].replace(old, new)
+    return rows
+
+
+def name_case(name):
+    """A name set in capitals, in upper and lower case: "ANGELA OF FOLIGNO" Angela of Foligno."""
+    small = {"of", "the", "de", "dei", "da", "von", "à", "la", "le", "du", "van", "i"}
+    out = []
+    for k, w in enumerate(name.lower().split()):
+        if k and w.strip(",.:;()") in small:
+            out.append(w)
+        else:
+            out.append(re.sub(r"(^|[-(])(\w)", lambda m: m.group(1) + m.group(2).upper(), w))
+    return re.sub(r"\b(L|D)’(\w)", lambda m: m.group(1).lower() + "’" + m.group(2).upper(), " ".join(out))
+
+
+BIB_NAME_WORD = re.compile(r"(?:[A-ZÀ-Þ]\.|[A-ZÀ-Þ][a-zà-ÿ]+\.?|v\.|(?:de|of|da|von)\.?|Ven\.|St\.)$")
+
+
+def bold_name(body):
+    """Part II: the author's name, in bold as the book sets it: "Inge, W. R." "Devine, Rev. A." "Godfernaux." """
+    if re.match(r"(Translation|Anon|The |A |An )", body):
+        return body
+    m = re.match(r"([^\s,.(]+(?: [^\s,.(]+){0,2})(\.|, | \()", body)
+    if not m:
+        return body
+    if m.group(2) == ".":
+        end = m.end()
+    else:
+        end = m.end() if m.group(2) == ", " else m.start(2)
+        if m.group(2) == " (":
+            close = body.find(").", end)
+            if close < 0:
+                return body
+            return f"<b>{body[:close + 2]}</b>{body[close + 2:]}"
+        words = body[end:].split(" ")
+        took = 0
+        for k, w in enumerate(words):
+            if not BIB_NAME_WORD.match(w.rstrip(",")):
+                break
+            took = k + 1
+            nxt = words[k + 1] if k + 1 < len(words) else ""
+            if w.endswith(".") and w not in ("Ven.", "Rev.", "Mgr.") and not re.fullmatch(r"(?:[A-ZÀ-Þ]\.|v\.)", nxt):
+                break
+        if not took or not words[took - 1].endswith("."):
+            return body
+        end += len(" ".join(words[:took]))
+    return f"<b>{body[:end]}</b>{body[end:]}".replace(" </b>", "</b> ")
+
+
+def bibliography_doc(sec):
+    """The bibliography: authors' headings, the entries under them with their labels, the notes; the four Parts."""
+    out = [header(typeset(sec.title), marks=pb(page_label(BIB_FIRST))), BIB_INTRO]
+    rows = bibliography_rows()
+    started = False
+    scan = BIB_FIRST
+    inside = set()
+    pending_title = None
+    part = "I"
+    for p, kind, label, t, indent in rows:
+        if not started:                      # p. 475's head is BIB_INTRO
+            if t.startswith("ANONYMOUS"):
+                started = True
+            else:
+                continue
+        marks = ""
+        while scan < p:
+            scan += 1
+            if page_label(scan) and scan not in inside:
+                marks += pb(page_label(scan))
+        for q in map(int, re.findall(r"\{\{pb:(\d+)\}\}", t)):
+            inside.add(q)                    # an entry that runs over the page: the page begins inside it
+        t = re.sub(r"\{\{pb:(\d+)\}\}", lambda m: f"\x03{page_label(int(m.group(1)))}\x04", t)
+        t = re.sub(r"^— ", "—— ", t)        # the rule for the same author again
+        if kind == "title":
+            if re.fullmatch(r"PART [IV]+", t):
+                part = t.split()[1]
+                pending_title = t.title().replace("Part Iv", "Part IV").replace("Part Iii", "Part III") \
+                    .replace("Part Ii", "Part II")
+                if marks:
+                    out.append(f'<p class="idx-pb">{marks}</p>')
+                continue
+            out.append(f'<h2 class="bib-part">{marks}{pending_title or ""}<br/>'
+                       f'<span class="bib-part-title">{typeset(title_case(t))}</span></h2>')
+            pending_title = None
+            continue
+        if kind == "author":
+            name = re.sub(r"(?<=[A-Za-zÀ-ÿ]{3})\.$", "", t)
+            if name == name.upper():         # set in capitals: small capitals here
+                out.append(f'<h3 class="bib-author">{marks}<span class="sc">{typeset(name_case(name))}</span></h3>')
+            else:
+                out.append(f'<h3 class="bib-author bib-author-plain">{marks}{typeset(name)}</h3>')
+            continue
+        if part == "II" and label:           # Part II sets "Translation." as text, not in a label column
+            t, label = f"{label} {t}", ""
+        lab = f'<span class="bib-label">{typeset(label)}</span> ' if label else ""
+        cls = "bib-note" if kind == "note" else "bib-entry" + (" bib-labelled" if label else "")
+        body = typeset(t)
+        if part != "I" and kind == "entry":
+            if indent > 0.05:
+                cls += " bib-more"           # a work of the author above
+            elif not label:
+                body = bold_name(body)
+        out.append(f'<p class="{cls}">{marks}{lab}{body}</p>')
+    while scan < BIB_LAST:
+        scan += 1
+        if scan not in inside:
+            out.append(f'<p class="idx-pb">{pb(page_label(scan))}</p>')
+    return page_doc(sec.title, "\n".join(out))
+
+
 INDEX_MD = ROOT / "proofreading" / "index.md"        # by scripts/read_index.py
 INDEX_FIRST = 531
 
@@ -880,6 +1020,9 @@ def main():
         last = LAST_PAGE.get(s.first, (starts[k + 1] - 1) if k + 1 < len(starts) else 526)
         if s.part == 1 and s.number == "VII":
             last = 186
+        if s.title == "Bibliography":
+            docs[s.file] = bibliography_doc(s)
+            continue
         docs[s.file], n = chapter_doc(s, last, pages, notes)
         nnotes += n
     if sum(len(v) for v in notes.values()) != nnotes:
