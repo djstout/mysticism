@@ -242,6 +242,7 @@ BIBLIOGRAPHY = [
     (512, "E�ited", "Edited"),
     (512, "Thcughts", "Thoughts"),                                       # misprint
     (514, "Louvian", "Louvain"),                                         # misprint
+    (517, "De Montmorency. J. G.", "De Montmorency, J. G."),
     (519, "Otto. Rudolf.", "Otto, Rudolf."),
     (520, "ror11z.", "1911."),
     (521, "Cairi,", "Caird,"),

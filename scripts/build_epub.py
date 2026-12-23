@@ -28,6 +28,7 @@ import text as page_text  # noqa: E402
 ROOT = Path(__file__).resolve().parent.parent
 TEXT = ROOT / "proofreading" / "text.md"
 NOTES = ROOT / "proofreading" / "notes.md"
+ITALICS = ROOT / "proofreading" / "italics.md"   # by scripts/find_italics.py, checked by eye
 COVER = ROOT / "artwork" / "cover.jpg"
 CSS = Path(__file__).resolve().parent / "book.css"
 OUT = ROOT / "build" / "Mysticism.epub"
@@ -118,6 +119,96 @@ def is_folio(x):
     return bool(re.fullmatch(r"#*\s*(\d{1,3}|[ivxlc]{1,6}|(?=[\dIl]*\d)[\dIl]{2,3})\s*", x))
 
 
+IT_OPEN, IT_CLOSE = "\x11", "\x12"   # italics, from proofreading/italics.md, until typeset() makes them <i>
+ITALIC_SKIP = ("heading", "number")   # the edition styles these itself
+
+
+def plain(s):
+    """Text without the italic markers, for the rules that look at how a paragraph begins or ends."""
+    return s.replace(IT_OPEN, "").replace(IT_CLOSE, "")
+
+
+_italic_rows = None
+
+
+def italic_rows():
+    """{(scan page, where): [(occurrence, phrase)]}: the rows of proofreading/italics.md not marked drop."""
+    global _italic_rows
+    if _italic_rows is None:
+        _italic_rows = {}
+        if ITALICS.exists():
+            for p, where, n, ph in re.findall(r"^\| (\d+) \| (text|note \S+|bib) \| (\d+) \| (.+?) \| (?:keep)? ?\|$",
+                                              ITALICS.read_text(encoding="utf-8"), re.M):
+                _italic_rows.setdefault((int(p), where), []).append((int(n), ph.replace("\\|", "|")))
+    return _italic_rows
+
+
+def phrase_rx(phrase):
+    """A phrase of italics.md as it stands in the text: any spacing or verse line break between its words."""
+    return re.compile(r"(?<!\w)" + r"[\s\x0e]+".join(map(re.escape, phrase.split())) + r"(?!\w)")
+
+
+def italicise(text, p, where):
+    """Set the listed phrases of scan page p (in its text, a note, or the bibliography) in italics."""
+    spans = []
+    for n, ph in italic_rows().get((p, where), []):
+        found = list(phrase_rx(ph).finditer(text))
+        if len(found) < n:
+            sys.exit(f"italics.md: {ph!r} is in {where} of scan page {p} {len(found)} times, not {n} or more")
+        a, b = found[n - 1].span()
+        # an abbreviation keeps its full stop in the italics: "op. cit.", "J. G.", "seq."
+        if text[b:b + 1] == "." and re.search(r"(?:^|[\s.])(?:[A-Za-zÀ-ÿ]{1,4}|[a-z]+\.[a-z]+)$", ph):
+            b += 1
+        spans.append((a, b))
+    last = None
+    for a, b in sorted(spans, reverse=True):
+        if last is not None and b > last:
+            continue
+        text = text[:a] + IT_OPEN + text[a:b] + IT_CLOSE + text[b:]
+        last = a
+    return text
+
+
+def italic_items(p, items):
+    """A page's blocks (page_blocks) with their italics: the phrases are found in the text the blocks join to."""
+    if not italic_rows().get((p, "text")):
+        return items
+    idx = [k for k, (kind, _, _) in enumerate(items) if kind not in ITALIC_SKIP]
+    done = italicise("\x00".join(items[k][1] for k in idx), p, "text").split("\x00")
+    items = list(items)
+    for k, t in zip(idx, done):
+        items[k] = (items[k][0], t, items[k][2])
+    return items
+
+
+def page_italic_text(p, items):
+    """What italic_items() searches: find_italics.py aligns the scan's words with it."""
+    return "\x00".join(x for kind, x, _ in items if kind not in ITALIC_SKIP)
+
+
+def note_seq(s):
+    """The notes set "seq." (and "et seq.") in italics throughout."""
+    return re.sub(r"(?<![\w\x11])((?:et )?seq\.)", IT_OPEN + r"\1" + IT_CLOSE, s)
+
+
+def balance_italics(s):
+    """Italic markers paired: nested or stray ones dropped, one left open closed at the end."""
+    out, depth = [], 0
+    for ch in s:
+        if ch == IT_OPEN:
+            depth += 1
+            if depth > 1:
+                continue
+        elif ch == IT_CLOSE:
+            if depth == 0:
+                continue
+            depth -= 1
+            if depth:
+                continue
+        out.append(ch)
+    return "".join(out) + (IT_CLOSE if depth else "")
+
+
 def clean_page(p, body):
     """The page's paragraphs, without the running head, folio and signature mark."""
     paras = [x.strip() for x in body.split("\n\n") if x.strip() and "<img" not in x and x.strip() != "---"]
@@ -181,7 +272,7 @@ def pb(label):
 
 def typeset(s, refs=None):
     """Escape, then set quotation marks, apostrophes, dashes and spacing; marks become note references."""
-    s = html.unescape(s)
+    s = balance_italics(html.unescape(s))
     s = MARK.sub(lambda m: f"\x05{m.group(1)}\x05", s)
     s = html.escape(s, quote=False)
     s = re.sub(r"\s+([:;!?])(?!\x05)", r"\1", s)
@@ -193,11 +284,13 @@ def typeset(s, refs=None):
     s = double_quotes(s)
     s = re.sub(r"“\s+", "“", s)
     s = re.sub(r"(?<=[^\s])\s+”", "”", s)
-    s = re.sub(r"(^|[\s(—\[“\x04])'", lambda m: m.group(1) + "‘", s)
+    s = re.sub(r"(^|[\s(—\[“\x04\x11])'", lambda m: m.group(1) + "‘", s)
     s = s.replace("'", "’")
     s = re.sub(r"‘\s+", "‘", s)
     s = re.sub(r"\s{2,}", " ", s).strip()
     s = re.sub(r"\s*" + VERSE_LINE + r"\s*", "<br/>", s)
+    s = re.sub(r"(\s*)\x12", lambda m: "</i>" + m.group(1), s.replace(IT_OPEN, "<i>"))
+    s = s.replace("<i></i>", "")
     s = re.sub(r"\x03([^\x04]+)\x04", lambda m: pb(m.group(1)), s)
     if refs is not None:
         s = re.sub(r"\x05(\d+)\x05", lambda m: refs(int(m.group(1))), s)
@@ -339,6 +432,7 @@ def section_blocks(first, last, pages, heading_drop=True):
                 blocks[-1].text += f"\x03{page_label(p)}\x04"        # a blank page
             continue
         items, pitch = page_blocks(p, paras)
+        items = italic_items(p, items)
         marker = f"\x03{page_label(p)}\x04" if page_label(p) else ""
         prev_top = None
         for k, (kind, x, q) in enumerate(items):
@@ -356,17 +450,18 @@ def section_blocks(first, last, pages, heading_drop=True):
                 for l in lines[1:]:
                     last_b.lines.append((l, q.indent, False))
             elif kind == "para":
+                bare, before = plain(x), plain(MARK.sub("", last_b.text)) if last_b else ""
                 mid = last_b is not None and last_b.kind == "para" and (
-                    re.match(r"[a-z]", x) or not re.search(r"[.!?:”’\"'—]\s*$", MARK.sub("", last_b.text)))
+                    re.match(r"[a-z]", bare) or not re.search(r"[.!?:”’\"'—]\s*$", before))
                 cont = (last_b is not None and last_b.kind == "para" and q.lines
                         and (q.indent < PARA_INDENT or (k == 0 and mid and q.indent < 0.04))
-                        and not re.match(r"\d+\. |\([a-z0-9]\) ", x)
-                        and not (re.match(r"[“\"‘']", x) and not mid))   # a new speech after a full stop
+                        and not re.match(r"\d+\. |\([a-z0-9]\) ", bare)
+                        and not (re.match(r"[“\"‘']", bare) and not mid))   # a new speech after a full stop
                 if last_b is not None and last_b.kind == "para" and k == 0 and not q.lines:
-                    cont = not re.search(r"[.!?:”’\"]\s*$", MARK.sub("", last_b.text))
+                    cont = not re.search(r"[.!?:”’\"]\s*$", before)
                 if cont:
                     prev = last_b.text.rstrip()
-                    if prev.endswith("-") and not prev.endswith("--") and re.match(r"[a-z]", x):
+                    if prev.endswith("-") and not prev.endswith("--") and re.match(r"[a-z]", bare):
                         last_b.text = join_hyphen(prev, marker + x)
                     else:
                         last_b.text = prev + " " + marker + x
@@ -688,8 +783,8 @@ BIB_INTRO = (       # p. 475 above the first author, set as printed
     'bibliographical notes.</p>')
 
 
-def bibliography_rows():
-    """The bibliography's entries, [(scan, kind, label, text)], with the corrections of BIBLIOGRAPHY."""
+def bibliography_rows(italics=True):
+    """The bibliography's entries, [(scan, kind, label, text, indent)], with the corrections of BIBLIOGRAPHY."""
     from proofreading import BIBLIOGRAPHY
     rows = [[int(p), k, lab, t, float(ind)] for p, k, lab, ind, t in
             re.findall(r"^(\d{3}) \| (\w+) \| ([^|]*?) ?\| ([-\d.]+) \| (.*)$", BIB_MD.read_text(encoding="utf-8"), re.M)]
@@ -704,7 +799,18 @@ def bibliography_rows():
         if "|" in new:
             r[2], new = new.split("|", 1)
         r[3] = r[3].replace(old, new)
+    if italics:
+        for scan in sorted({r[0] for r in rows}):
+            rs = [r for r in rows if r[0] == scan and r[1] in ("entry", "note")]
+            if italic_rows().get((scan, "bib")):
+                for r, t in zip(rs, italicise(bib_italic_text(rs), scan, "bib").split("\x00")):
+                    r[3] = t
     return rows
+
+
+def bib_italic_text(rs):
+    """What italicise() searches on a page of the bibliography: its entries and notes."""
+    return "\x00".join(r[3] for r in rs)
 
 
 def name_case(name):
@@ -1003,7 +1109,8 @@ def main():
     pages, raw_notes = load()
     for t in pages.values():
         VOCAB.update(w.lower() for w in re.findall(r"[A-Za-z]+(?:-[A-Za-z]+)*", t))
-    notes = page_notes(raw_notes)
+    notes = page_notes({p: [note_seq(italicise(x, p, "note " + x.split(" ", 1)[0])) for x in xs]
+                        for p, xs in raw_notes.items()})
     sections = [Section(*s) for s in SECTIONS]
     starts = [s.first for s in sections]
 
