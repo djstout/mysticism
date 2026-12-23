@@ -93,3 +93,21 @@ Body: printed page = scan − 26. No plates, figures or fold-outs.
 3. Readings: Internet Archive OCR, Apple Vision; the DLI OCR as a third.
 4. Build, proofread to zero, notes, italics, index links, bibliography.
 5. Cover via Antigravity (`tools/make_cover.py`), approval, release.
+
+## Footnotes (2026-12-22)
+
+ScanRead.AI dropped the footnotes on many pages, as the first run had. `scripts/restore_notes.py` takes them from
+the scan: the hOCR's small type marks the note area, Apple Vision gives the text and its layout, and the hOCR and
+the Claremont scan settle disagreements. Every restored note was then checked by eye against crops of the scan,
+and corrections are kept in `scripts/note_fixes.py` (the generated `proofreading/restored-notes.md` is not edited
+by hand). Result: 670 notes on 250 pages.
+
+Two audits over every page: `scripts/audit_note_coverage.py` (every scan line is in ScanRead's text or the
+restored notes; three known exceptions) and `scripts/audit_note_numbers.py` (note numbers against the body's
+reference marks; the remaining flags are ScanRead's own wrong or missing note numbers, kept in
+`proofreading/notes-audit.txt`). Faults in ScanRead's own note text are in `proofreading/scanread-notes-issues.md`;
+the build fixes them.
+
+In the build: renumber ScanRead's notes by the page's reference marks, drop ScanRead's broken copies where the
+issues list says so, join `+ ` continuations to the last note of the page before, and take pp. xi and xviii from
+the DLI scan.

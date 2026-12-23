@@ -5,7 +5,7 @@ build/*.tmp.epub
 build/ocr-pack*/
 
 # Full-resolution page images of the scan (over GitHub's file limit), from the Internet Archive item
-# mysticismstudyin0000unde (mysticismstudyin0000unde_jp2.zip). Used for crops and the slant of each word.
+# mysticismstudyin0000unde and mysticism0000evel_s2q6 (their _jp2.zip). Used for crops and the slant of each word.
 original/*page images.zip
 original/pages/
 

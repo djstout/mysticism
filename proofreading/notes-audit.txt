@@ -1,0 +1,315 @@
+55 pages flagged of 498
+27 no note [1]
+33 no note [1]
+35 no note [1, 2]
+36 no note [1]
+56 no note [1, 2, 3, 4, 5, 6, 7]
+70 restored [1] already in ScanRead
+75 restored [1] already in ScanRead
+84 no note [1]
+99 no note [1, 2]
+110 no note [2]
+138 no note [2]
+143 no note [1]
+168 no note [2]
+169 no note [3]
+184 no note [3]
+193 no note [1]
+194 no note [1]
+201 no note [1]
+206 no note [2]
+217 no note [2]
+219 no note [2]
+221 no note [1]
+229 no note [1]
+239 no note [2]
+259 no note [2]
+266 no note [1]
+267 no note [1, 2]
+270 no note [1, 2, 3]
+272 no note [1, 2]
+279 no note [2]
+280 no note [2]
+281 no note [2]
+282 restored [1, 2, 3] already in ScanRead
+307 restored [1] already in ScanRead; no note [3]
+310 no note [1]
+323 no note [1, 2]
+341 no note [2]
+363 no note [1]
+366 no note [1, 2]
+369 no note [2]
+371 no note [2]
+386 no note [2]
+394 no note [1, 2]
+396 no note [1]
+398 no note [2]
+403 no note [3, 4]
+407 no note [2]
+408 no note [2]
+410 no note [1]
+416 no note [2]
+420 no note [2]
+423 no note [2, 3, 4, 5, 6, 7]
+431 no note [2]
+434 no note [1, 2]
+501 no note [1, 2]
+##### 27  flag:  no note [1]
+   V: '• Even this I AM, which has seemed safe ground to most metaphysicians, is o'
+      0.98 'Even this I AM, which has seemed safe ground to most metaphysicians, is of '
+   V: '* Plato, "Phaedrus,'
+      0.74 '2 Plato, “Phaedrus,” § 250.'
+##### 33  flag:  no note [1]
+   (no note area found)
+##### 35  flag:  no note [1, 2]
+   (no note area found)
+##### 36  flag:  no note [1]
+   V: ': Delacroix, "Etudes sur le Mysticisme," p. 6z.'
+      0.93 'Delacroix, "Études sur le Mysticisme," p. 62.'
+   V: '• E. Towne, "Just how to Wake the Solar Plexus,\' p. 25.'
+      0.95 '2 E. Towne, “Just how to Wake the Solar Plexus,’ p. 25.'
+##### 56  flag:  no note [1, 2, 3, 4, 5, 6, 7]
+   V: '. "Der Sinn und Wert des Lebens," p. 121.'
+      0.98 '8 "Der Sinn und Wert des Lebens," p. 121.'
+##### 70  flag:  restored [1] already in ScanRead
+   V: ', "The Cloud of Unknowing," cap. vi. : The Mo cap. vily, 1901, P.SeOratu Sp'
+      0.53 '4 “De Ornatu Spiritalium Nuptiarum,” l. ii. cap. v.'
+##### 75  flag:  restored [1] already in ScanRead
+   V: '‹ Note to the 12th Edition. During the eighteen years which have elapsed si'
+      0.99 '1 Note to the 12th Edition. During the eighteen years which have elapsed si'
+##### 84  flag:  no note [1]
+   V: '• Delacroix, "Études sur le Mysticisme," p. iii.'
+      0.94 '2 Delacroix, “Études sur le Mysticisme,” p. iii.'
+##### 99  flag:  no note [1, 2]
+   V: '1 I take from Hebert\'s monograph "Le Divin" two examples of the analogy bet'
+      0.96 'I take from Hebert’s monograph “Le Divin” two examples of the analogy betwe'
+   V: '* Hugh of St. Victor, "Didascalicon de Studio Legendi."'
+      0.98 'a Hugh of St. Victor, "Didascalicon de Studio Legendi."'
+   V: '3 "Fioretti." Delle Istimati. (Arnold\'s translation.)'
+      1.00 '3 "Fioretti." Delle Istimati. (Arnold\'s translation.)'
+   V: '4 Richard Rolle, "The Fire of Love" (Early English Text Society), bk. i. ca'
+      0.98 '4 Richard Rolle, “The Fire of Love” (Early English Text Society), bk. i. ca'
+##### 110  flag:  no note [2]
+   V: '* They were printed in 1658, "At Paris by Lewis de la Fosse in the Carme St'
+      0.93 '$ ^{1} $ They were printed in 1658, “At Paris by Lewis de la Fosse in the C'
+   V: '3 P. 18I.'
+      0.89 '3 P. 181.'
+##### 138  flag:  no note [2]
+   V: '• Supra, Cap. II.'
+      0.39 '3 “Summa Contra Gentiles,” l. iv. cap. xxvi.'
+   V: '• Tauler, op. cit., loc. cit. : *Seomatospriceum uptiar.uap t.ti.cap.iv.'
+      0.48 '1 Supra, Cap. II.\n2 Tauler, op. cit., loc. cit.\n3 "Summa Contra Gentiles," '
+##### 143  flag:  no note [1]
+   V: '• "Theologia Germanica," cap. xviii.'
+      0.97 '"Theologia Germanica," cap. xviii.'
+##### 168  flag:  no note [2]
+   V: ': "The Hermetic Museum," vol. i. p.272.'
+      0.91 '1 “The Hermetic Museum,” vol. i. p. 272.'
+   V: '• "A Suggestive Enquiry, p. 345.'
+      0.95 '"A Suggestive Enquiry," p. 345.'
+##### 169  flag:  no note [3]
+   V: 'where t"ASmed Aldhimie fract cande dA Suggestive Egie Lyon 19 pet segad'
+      0.40 '1 See “A Short Enquiry,” p. 17, and “A Suggestive Enquiry,” pp. 297 et seq.'
+##### 184  flag:  no note [3]
+   V: '¡ "Rituel," p. 312.'
+      0.95 '1 "Rituel," p. 312.'
+   V: '• "Dogma," p. 134.'
+      0.94 '1 "Dogma," p. 134.'
+   V: '3 "Histoire de la Magie," p. 514.'
+      0.97 '2 "Histoire de la Magie," p. 514.'
+##### 193  flag:  no note [1]
+   V: ': Sootedlers, Aes Ecoles Phop Mystic ot zses AlD.1 p. 6r.'
+      0.56 '2 Schmölders, “Les Écoles Philosophiques chez les Arabes,” p. 61.'
+##### 194  flag:  no note [1]
+   V: ', "The Psychology of Religion, p. 147.'
+      0.94 '2 “The Psychology of Religion,” p. 147.'
+   V: '3 "El Castillo Interior," Moradas Sétimas, cap. i.'
+      0.96 '3 “El Castillo Interior,” Moradas Sétimas, cap. i.'
+##### 201  flag:  no note [1]
+   V: 'ı "It is certain," says De Sanctis, "that when we attempt to probe deeper ı'
+      0.95 '“It is certain,” says De Sanctis, “that when we attempt to probe deeper in '
+   V: '• Op. cit., p.171.'
+      0.92 '2 Op. cit., p. 171.'
+   V: '3 "Journal Spirituel de Lucie-Christine," p. I1.'
+      0.94 '3 “Journal Spirituel de Lucie-Christine,” p. 11.'
+##### 206  flag:  no note [2]
+   (no note area found)
+##### 217  flag:  no note [2]
+   V: '* Supra, p. 35.'
+      0.93 '1 Supra, p. 35.'
+   V: '• Ibid., p. 128.'
+      0.94 'a Ibid., p. 128.'
+##### 219  flag:  no note [2]
+   V: '1 "The Fire of Love," bk. i. cap. i • Dionysius the Areopagite, "De Divinis'
+      0.77 'a Dionysius the Areopagite, "De Divinis Nominibus," iv. 13.'
+##### 221  flag:  no note [1]
+   V: ': "The Rod, the Root, and the Flower," "Magna Moralia," xxii.'
+      0.99 ': "The Rod, the Root, and the Flower," "Magna Moralia," xxii'
+##### 229  flag:  no note [1]
+   V: '"Povertá, alto sapere,'
+      1.00 '"Povertá, alto sapere,'
+   V: 'a nulla cosa sojacere, en desprezo possedere tutte le cose create. ..'
+      0.50 'tutte le cose create. . . .'
+   V: "• Dio non alberga en core stretto, tant'é grande quant' hai affetto, povert"
+      0.42 'Dio non alberga en core stretto,'
+   V: '• Ennead vi. 9. "Theologin Germanica," cap. v.'
+      0.76 '"Theologia Germanica," cap. v.'
+   V: '3 "Oh Poverty, high wisdom!to besubject to nothing, and by despising all to'
+      0.95 '3 “Oh Poverty, high wisdom! to be subject to nothing, and by despising all '
+##### 239  flag:  no note [2]
+   V: '1 "De Imitatione Christi," 1. i. caps. ii1. and ix, • Tauler, Sermon on St.'
+      0.62 '1 "De Imitatione Christi," l. i. caps. iii. and ix,'
+##### 259  flag:  no note [2]
+   V: '1. "Fioretti," cap. xlviii. (Arnold\'s translation).'
+      0.93 '1 “Fioretti,” cap. xlviii. (Arnold’s translation).'
+   V: '• Horstman, "Richard Rolle of Hampole," vol. ii. p. 79.'
+      0.92 '$ ^{3} $ Horstman, "Richard Rolle of Hampole," vol. ii. p. 79.'
+##### 266  flag:  no note [1]
+   V: '• St. Bernard, "Cantica Canticorum," Sermon Ixxiv.'
+      0.96 'St. Bernard, "Cantica Canticorum," Sermon lxxiv.'
+##### 267  flag:  no note [1, 2]
+   V: '• "Theologia Germanica," cap. xiv.'
+      0.97 '3 "Theologia Germanica," cap. xiv.'
+##### 270  flag:  no note [1, 2, 3]
+   (no note area found)
+##### 272  flag:  no note [1, 2]
+   V: 'lo Creatore a quella creatura, che solo in lui vedere ha la sua pace,"s'
+      0.86 '## "Che visible face lo Creatore a quella creatura, che solo in lui vedere '
+   V: ': "An Appeal to All who Doubt." I give the whole passage below, p. 263.'
+      0.97 'An Appeal to All who Doubt. I give the whole passage below, p. 263.'
+   V: '• It is, of course, arguable that the whole of this light-imagery is ultima'
+      0.98 'It is, of course, arguable that the whole of this light-imagery is ultimate'
+   V: '3 Aug. Conf., bk. vii. cap. x. + Mechthild of Magdeburg, op. cit., pt. vii.'
+      0.74 '4 Mechthild of Magdeburg, op. cit., pt. vii. 45.'
+   V: '5 Par. xxx. 100, "Which makes visible the Creator to that creature who only'
+      0.99 '5 Par. xxx. 100, “Which makes visible the Creator to that creature who only'
+##### 279  flag:  no note [2]
+   V: '1 Op. cut., p. xv.'
+      0.94 '1 Op. cit., p. xv.'
+   V: '3 Vol. i. cap. ii. S'
+      0.80 '$ ^{3} $ Vol. i. cap. ii.'
+##### 280  flag:  no note [2]
+   V: ': "Revelations," cap. viii.'
+      0.96 '1 "Revelations," cap. viii.'
+   V: '• Par. iii. 77.'
+      0.93 'a Par. iii. 77.'
+##### 281  flag:  no note [2]
+   V: ', "Letters of William Blake," p. II.'
+      0.67 '1 “Letters of William Blake,” p. 111. 2 Op. cit., p. 62.'
+   V: '• Op. cit., p. 62.'
+      0.46 '1 “Letters of William Blake,” p. 111. 2 Op. cit., p. 62.'
+##### 282  flag:  restored [1, 2, 3] already in ScanRead
+   V: '* Aug. Conf., bk. i. cap. xvi.'
+      0.97 '1 Aug. Conf., bk. i. cap. xvi.'
+   V: '3 Ibid., "Delle Istimate "'
+      0.48 '3 Ibid., "Delle Istimate," 2, and Thomas of Celano, Vita Secunda, cap. cxxv'
+   V: ': "Fioretti," cap. xiv.'
+      0.96 '2 "Fioretti," cap. xiv.'
+   V: '2, and Thomas of Celano, Vita Secunda, cap, cxxvii.'
+      0.78 '3 Ibid., "Delle Istimate," 2, and Thomas of Celano, Vita Secunda, cap. cxxv'
+   V: '4 Thomas of Celano, op. cit., cap. cxxix.'
+      1.00 '4 Thomas of Celano, op. cit., cap. cxxix.'
+   V: 'з "Fioretti," cap, xxiї.'
+      0.88 '5 "Fioretti," cap. xxii.'
+   V: '6 Ibid., cap. xxi.'
+      1.00 '6 Ibid., cap. xxi.'
+##### 307  flag:  restored [1] already in ScanRead; no note [3]
+   V: ': St. Teresa, Vida, cap. xxvii. §§ 2-5.'
+      0.97 '1 St. Teresa, Vida, cap. xxvii. §§ 2-5.'
+   V: '• "For oft, when on my couch I lie In vacant or in pensive mood, They flash'
+      0.42 '1 “For oft, when on my couch I lie'
+   V: 'Wordsworth, "The Daffodils."'
+      0.93 'Wordsworth, “The Daffodils.”'
+   V: '3 Leben, cap. vii.'
+      0.94 '2 Leben, cap. vii.'
+##### 310  flag:  no note [1]
+   V: 'Beauty "shining from within and surpassing the splendour of the sun" (op. c'
+      0.27 '“If,” says Pratt, “there be any truth in Freud’s insistence upon the symbol'
+##### 323  flag:  no note [1, 2]
+   (no note area found)
+##### 341  flag:  no note [2]
+   V: '• Meister Eckhart, Pred. ii.'
+      0.96 '1 Meister Eckhart, Pred. ii.'
+   V: '• Ibid., Pred. i.'
+      0.94 'a Ibid., Pred. i.'
+##### 363  flag:  no note [1]
+   (no note area found)
+##### 366  flag:  no note [1, 2]
+   V: '* "Das Fliessende Licht der Gottheit," pt. v. cap. I3.'
+      0.98 '* "Das Fliessende Licht der Gottheit," pt. v. cap. 13.'
+   V: '• Par. xxхiїi. 137.'
+      0.84 '* Par. xxxiii. 137.'
+   V: '3 Compare supra, Pt. I. Cap. V.'
+      1.00 '3 Compare supra, Pt. I. Cap. V.'
+##### 369  flag:  no note [2]
+   V: '‹ Dionysius the Areopagite, "De Mystica Theologia," i. I. * Ibid., Letter t'
+      0.60 '1 Dionysius the Areopagite, “De Mystica Theologia,” i. 1.'
+##### 371  flag:  no note [2]
+   V: ': "The Scale of Perfection," bk. ii. cap, xiii. . "The Cloud of Unknowing,"'
+      0.69 '1 "The Scale of Perfection," bk. ii. cap. xiii.'
+   V: '3 Ibid., cap. iv.'
+      1.00 '3 Ibid., cap. iv.'
+##### 386  flag:  no note [2]
+   V: '• "Revelations of Divine Love," cap. iii.'
+      0.98 '1 "Revelations of Divine Love," cap. iii.'
+   V: '* Vide supra, p. 18I.'
+      0.90 'a Vide supra, p. 181.'
+   V: '3 D. A. Mougel, "Denys le Chartreux," p. 32.'
+      1.00 '3 D. A. Mougel, "Denys le Chartreux," p. 32.'
+##### 394  flag:  no note [1, 2]
+   V: '* Leben, cap. vl.'
+      0.94 'ᵗ Leben, cap. vl.'
+   V: '* Ennead vi. 9.'
+      0.93 'ᵗ Ennead vi. 9.'
+##### 396  flag:  no note [1]
+   (no note area found)
+##### 398  flag:  no note [2]
+   V: '* Relaccion viii. 8 and Io.'
+      0.89 '1 Relaccion viii. 8 and 10.'
+   V: '• Vida, cap. xx. § 3.'
+      0.95 '1 Vida, cap. xx. § 3.'
+##### 403  flag:  no note [3, 4]
+   V: '* Vide supra, pp. 187 seq., the cases of Suso and Pascal.'
+      0.98 '1 Vide supra, pp. 187 seq., the cases of Suso and Pascal.'
+   V: '• Pt. ii. cap. i.'
+      0.94 '2 Pt. ii. cap. i.'
+##### 407  flag:  no note [2]
+   V: ': "Journal Spirituel," p. 233.'
+      0.97 '1 "Journal Spirituel," p. 233.'
+   V: '= Vie., cap. xxiii.'
+      0.80 '$ ^{a} $ Vie., cap. xxiii.'
+##### 408  flag:  no note [2]
+   V: ': "Les Torrents," pt. i, cap. vii. § 2.'
+      0.90 '1 “Les Torrents,” pt. i. cap. vii. § 2.'
+   V: '• Leben, cap. xxii.'
+      0.95 '1 Leben, cap. xxii.'
+##### 410  flag:  no note [1]
+   V: '1 "Buchlein von der ewigen Weisheit," cap. ii.'
+      0.98 'z "Buchlein von der ewigen Weisheit," cap. ii.'
+##### 416  flag:  no note [2]
+   V: '* L. vi. cap. xiii.'
+      0.95 '1 L. vi. cap. xiii.'
+   V: '• "El Castillo Interior," Moradas Sextas, cap. xi.'
+      0.98 '3 "El Castillo Interior," Moradas Sextas, cap. xi.'
+##### 420  flag:  no note [2]
+   V: '• Vide supra, p. 392.'
+      0.95 '1 Vide supra, p. 392.'
+   V: '• Dialogo, cap. Ixiii.'
+      0.78 '$ ^{3} $ Dialogo, cap. lxiii.'
+##### 423  flag:  no note [2, 3, 4, 5, 6, 7]
+   V: '1 "Les Torrents," pt. i. cap. viii.'
+      1.00 '1 "Les Torrents," pt. i. cap. viii.'
+   V: '• "The Scale of Perfection," bk. ii, cap. xxxv. DD'
+      0.89 '8 “The Scale of Perfection,” bk. ii. cap. xxxv.'
+##### 431  flag:  no note [2]
+   V: '* Leben, cap, xlvii. So Ruysbroeck, "The gold Ring of our Covenan t 15 grea'
+      0.88 '$ ^{1} $ Leben, cap. xlvii. So Ruysbroeck, “The gold Ring of our Covenant i'
+   V: '• "Buchlein von der ewigen Weisheit," cap. ii.'
+      0.98 'e "Buchlein von der ewigen Weisheit," cap. ii.'
+##### 434  flag:  no note [1, 2]
+   V: '• Op. cit., loc. cit. * Par. iii. 79. "Nay, it is essential to this blessed'
+      0.79 'Par. iii. 79. “Nay, it is essential to this blessed being, to hold ourselve'
+   V: '3 Loc. cit.'
+      1.00 '3 Loc. cit.'
+##### 501  flag:  no note [1, 2]
+   (no note area found)

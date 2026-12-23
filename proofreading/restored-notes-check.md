@@ -1,0 +1,465 @@
+# Restored footnotes: places the three readings don't settle
+
+The first reading is Vision's (used in proofreading/restored-notes.md), the second the Internet Archive's. Settle each from the scan and correct restored-notes.md.
+
+- page 27 (p. 1): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 28 (p. 2), note 1: `image.' "-Meister` · `image.’’——Meister`
+- page 28 (p. 2): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 36 (p. 10): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 39 (p. 13), note 1: `kickabys transatiothis world" ("Summa Contra Gentiles,` · `Rickaby’s translation),`
+- page 41 (p. 15): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 43 (p. 17): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 46 (p. 20), note 1: `"Psyche," cap. I0, and Adam, "The` · `‘“‘P ts`
+- page 49 (p. 23), note 1: `by a res tless` · `bya restless`
+- page 49 (p. 23): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 50 (p. 24), note 2: `` · `|`
+- page 50 (p. 24): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 51 (p. 25), note 2: `Hügel:` · `Hiigel:`
+- page 51 (p. 25), note 2: `•.. stand out, in man's deepest` · ``
+- page 51 (p. 25): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 52 (p. 26): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 55 (p. 29): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 57 (p. 31): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 59 (p. 33), note 2: `Ixxxix,` · `1xxxix,`
+- page 59 (p. 33): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 60 (p. 34), note 3: `[2.e.,` · `[t.e.,`
+- page 60 (p. 34), note 3: `[i.e., transcendent], most` · `[4 ; 1€., 7 1.é.`
+- page 60 (p. 34): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 61 (p. 35), note 2: `We have seen that the mystical experience, the fullest all-round experience in regard to the transcendental world which humanity has attained, declares that there are two aspects, two planes of discoverable Reality. We have seen also that hints of these two planes—often clear statements concerning them—abound in mystical literature of the personal first-hand type.3 Pure Being,` · `ad ¢¢`
+- page 61 (p. 35), note 4: `Gentiles, "` · `“‘mediaeval’’ point of view. Compare “Summa Contra tiles,’’`
+- page 61 (p. 35): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 62 (p. 36), note 2: `Hügel:` · `Hiigel:`
+- page 62 (p. 36), note 2: `p.385.` · `p. 385. y piakan aE`
+- page 62 (p. 36): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 68 (p. 42): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 69 (p. 43), note 1: `Par. хxхіїi.` · `1 Par, xxxiii.`
+- page 70 (p. 44), note 1: `: The Mo` · `3 Op. ctt.,`
+- page 70 (p. 44), note 1: `vily, 1901, P.SeOratu Spiritaliom` · `vii. ¢ “De Ornatu Spiritalium`
+- page 70 (p. 44), note 1: `L. ii. cap,` · `|. ii, cap.`
+- page 72 (p. 46): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 73 (p. 47): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 74 (p. 48), note 2: `discussion, see` · `di i Pratt:`
+- page 74 (p. 48): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 76 (p. 50), note 1: `position to accept or restate the account of it given by the mystics. Thus Bremond ("Prière` · `(“Priére`
+- page 76 (p. 50), note 1: `à la` · `ala`
+- page 76 (p. 50), note 1: `Prière")` · `Priére’’)`
+- page 76 (p. 50), note 1: `` · `«An interesting discussion of`
+- page 76 (p. 50), note 1: `varying degrees in religious, poetic, and æsthetic apprehensions.` · `Dr, Inge’s Christian Mysticism,”’ Appendix C, pp. 359, 360.`
+- page 76 (p. 50), note 3: `¿ "La Pratique` · `(“Priére et Poesie”’ and “Introduction ala Philosophie`
+- page 76 (p. 50): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 78 (p. 52), note 1: `"Theologia` · `r Ee`
+- page 78 (p. 52), note 1: `iii.` · `iii`
+- page 78 (p. 52): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 81 (p. 55), note 2: `‹` · `:`
+- page 81 (p. 55), note 2: `cap "Singularity,"` · `Oy ea ealarity.”`
+- page 81 (p. 55), note 3: `Hügel,` · `Higel,`
+- page 81 (p. 55): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 82 (p. 56), note 1: `• "L'Etat` · `*“L’Etat`
+- page 82 (p. 56), note 1: `l'Institut` · `UInstitut`
+- page 82 (p. 56): Vision gives 4 notes, the Internet Archive about 0: check the numbering
+- page 83 (p. 57), note 1: `-` · `:`
+- page 83 (p. 57): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 84 (p. 58), note 1: `"Études` · `“Etudes`
+- page 86 (p. 60), note 1: `¡` · `*`
+- page 86 (p. 60), note 1: `•` · `Pp. 67. ee *`
+- page 86 (p. 60): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 87 (p. 61), note 2: `"` · ``
+- page 87 (p. 61): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 88 (p. 62): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 89 (p. 63), note 1: `...` · `.. .`
+- page 94 (p. 68): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 95 (p. 69): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 96 (p. 70), note 1: `` · `2`
+- page 96 (p. 70): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 97 (p. 71), note 1: `.` · `s`
+- page 97 (p. 71): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 100 (p. 74): Vision gives 6 notes, the Internet Archive about 1: check the numbering
+- page 101 (p. 75): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 104 (p. 78): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 105 (p. 79), note 2: `Сар. хіх.` · `Cap. xix.`
+- page 105 (p. 79): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 106 (p. 80): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 107 (p. 81): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 108 (p. 82), note 3: `"` · ``
+- page 108 (p. 82), note 3: `p. 7. s` · `Daze 5`
+- page 108 (p. 82): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 109 (p. 83): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 111 (p. 85), note 1: `p.` · `Pp.`
+- page 111 (p. 85): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 113 (p. 87): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 114 (p. 88), note 3: `,` · ``
+- page 114 (p. 88): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 115 (p. 89), note 2: `237.` · `137. 5 Plotinus, Ennead vi. 9.`
+- page 115 (p. 89): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 119 (p. 93), note 1: `` · `y`
+- page 119 (p. 93), note 1: `i.` · `1.`
+- page 119 (p. 93), note 1: `, "Summa` · `bey, 2 “Symma`
+- page 120 (p. 94), note 2: `bk. xiii,` · `bk, xiii.`
+- page 120 (p. 94): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 121 (p. 95): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 122 (p. 96), note 2: `i.` · `v.`
+- page 122 (p. 96), note 3: `space.` · `space,`
+- page 122 (p. 96): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 123 (p. 97), note 1: `ı` · `1`
+- page 123 (p. 97), note 2: `I` · `I.”`
+- page 123 (p. 97): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 125 (p. 99): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 127 (p. 101), note 1: `Par. xxхiїi.` · `t Par, xxxili.`
+- page 130 (p. 104), note 3: `,"` · ``
+- page 130 (p. 104): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 132 (p. 106), note 1: `Sic Taler,` · `* See Tauler,`
+- page 132 (p. 106), note 1: `,"` · ``
+- page 132 (p. 106): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 133 (p. 107), note 1: `1.` · `l.`
+- page 133 (p. 107), note 2: `Substance"—a` · `Substance” —a`
+- page 133 (p. 107): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 134 (p. 108), note 2: `feeond Pey uh oc BGe Coe, She tree giltoi thn sreddentil li,", Feat os` · `Second Person of the Christian Trinity is the redemptive, ‘‘fount of mercy,’ the medium by which Grace, the free gift of transcendental life, reaches`
+- page 134 (p. 108): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 135 (p. 109), note 1: `lix. *` · `lix, oa 2`
+- page 135 (p. 109), note 2: `"` · ``
+- page 135 (p. 109): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 136 (p. 110): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 138 (p. 112): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 139 (p. 113), note 1: `c., l.` · `ctt., 1.`
+- page 139 (p. 113): Vision gives 6 notes, the Internet Archive about 1: check the numbering
+- page 140 (p. 114): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 141 (p. 115), note 1: `."Because` · `1 “Because`
+- page 141 (p. 115): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 144 (p. 118), note 1: `com. nemorates` · `com- Memorates`
+- page 144 (p. 118): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 145 (p. 119): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 149 (p. 123), note 1: `Jámi,` · `: Jami,`
+- page 149 (p. 123): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 151 (p. 125): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 152 (p. 126), note 1: `Ixv).` · `lxv).`
+- page 153 (p. 127), note 1: `po` · `: I`
+- page 153 (p. 127), note 1: `yhefast thatthisse mboleot phe ertbaiyato urposes` · `the fact that this symbolism, perverted to the purposes`
+- page 153 (p. 127): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 154 (p. 128), note 1: `‹` · `*`
+- page 154 (p. 128), note 3: `.` · `¢`
+- page 154 (p. 128), note 3: `bk. ii. cap, xxiv.` · `bk, ii, Cap. xxiv,`
+- page 154 (p. 128): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 155 (p. 129), note 1: `¡` · `:`
+- page 155 (p. 129), note 1: `she troutierst` · `the froutiers`
+- page 155 (p. 129), note 2: `"` · ``
+- page 155 (p. 129): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 158 (p. 132), note 1: `ı` · `1`
+- page 158 (p. 132): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 160 (p. 134), note 3: `Consciousness." p.418).` · `Consciousness,” Pp. 418).`
+- page 160 (p. 134): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 161 (p. 135), note 1: `"El` · `1 “B]`
+- page 161 (p. 135), note 1: `11. a` · `ii. ; 2`
+- page 161 (p. 135), note 1: `cxcvi.` · `excvi.`
+- page 161 (p. 135), note 3: `*` · `«`
+- page 161 (p. 135): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 165 (p. 139), note 1: `¡ "Religio` · `1 **Religio`
+- page 165 (p. 139), note 2: `` · `his masterpiece,`
+- page 165 (p. 139): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 167 (p. 141): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 168 (p. 142): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 169 (p. 143), note 1: `19 pet segad` · `is printed in full. 3 Op. cit,`
+- page 172 (p. 146), note 1: `v. * In a` · `v, _* Ina`
+- page 172 (p. 146), note 2: `p. 11I.` · `p, 111. 4 Supra, pp. 70 seq.`
+- page 172 (p. 146): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 175 (p. 149): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 176 (p. 150), note 1: `‹ A. E.` · `t ALE,`
+- page 176 (p. 150), note 1: `to the West," Magic, Alchemy, Astrology, the occult associations which culminated in Freemasonry, and, finally, "an obscure sheaf of hieroglyphs known as` · ``
+- page 177 (p. 151): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 178 (p. 152): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 180 (p. 154), note 1: `¡` · `t`
+- page 180 (p. 154), note 1: `Magtoly Kabbalah" (1939), P.521.` · `Magic,” p, 71,`
+- page 183 (p. 157): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 194 (p. 168): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 195 (p. 169), note 1: `vii •` · `vii. ‘ py a ®`
+- page 195 (p. 169), note 1: `cap. Ixxili.` · `cap, lxxiii,`
+- page 196 (p. 170), note 1: `E.` · `1 FE.`
+- page 196 (p. 170), note 1: `15 • S.` · `15. * S,`
+- page 196 (p. 170), note 1: `ii. ii.` · `ii, ii,`
+- page 199 (p. 173), note 1: `cit, ca,pThe` · `cit., cap. xii. bu: 2 J.B. Pratt, “The`
+- page 199 (p. 173), note 1: `xii.` · `xiii.`
+- page 199 (p. 173), note 1: `• J.B. Pratt,` · ``
+- page 200 (p. 174): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 201 (p. 175): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 202 (p. 176), note 2: `S. François` · `S, Frangois`
+- page 202 (p. 176): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 205 (p. 179), note 1: `Ir` · `1 Ty`
+- page 205 (p. 179), note 2: `"` · ``
+- page 205 (p. 179): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 207 (p. 181), note 3: `Beiträge` · `Bettyage`
+- page 207 (p. 181), note 3: `,"` · ``
+- page 207 (p. 181): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 208 (p. 182), note 1: `` · `#`
+- page 208 (p. 182): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 212 (p. 186), note 2: `Faugère's` · `Faugére’s`
+- page 212 (p. 186): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 213 (p. 187), note 2: `з "Letters` · `: Brother Lawrence, ‘The Practice`
+- page 213 (p. 187), note 2: `William Blake,"` · `the Presence of God,”`
+- page 213 (p. 187), note 2: `62 •` · `9. ; »`
+- page 213 (p. 187): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 214 (p. 188), note 1: `ı` · `«`
+- page 214 (p. 188), note 1: `120. *` · `120, a`
+- page 214 (p. 188), note 2: `,` · `’`
+- page 214 (p. 188): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 215 (p. 189), note 3: `1.` · `i.`
+- page 215 (p. 189), note 5: `p.7I.)` · `Pp. 71.) (6)`
+- page 215 (p. 189): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 216 (p. 190): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 222 (p. 196), note 1: `` · `cap, xxxvii. * Dialogo,`
+- page 222 (p. 196): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 223 (p. 197), note 2: `,"` · ``
+- page 223 (p. 197), note 2: `і. сар. ххіїi. ;` · `i. cap, xxiii. 3`
+- page 223 (p. 197): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 224 (p. 198), note 2: `,"` · ``
+- page 224 (p. 198): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 225 (p. 199), note 1: `¡` · `1`
+- page 225 (p. 199), note 2: `'` · ``
+- page 225 (p. 199), note 2: `i,` · `i.`
+- page 225 (p. 199): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 228 (p. 202), note 1: `8g1. ,` · `891. *`
+- page 228 (p. 202): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 229 (p. 203), note 3: `. .•` · `...`
+- page 229 (p. 203), note 3: `ad` · `2d`
+- page 229 (p. 203), note 5: `things....` · `things... .`
+- page 229 (p. 203): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 230 (p. 204), note 1: `¡` · `1`
+- page 230 (p. 204), note 3: `,` · `4`
+- page 230 (p. 204): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 232 (p. 206), note 1: `‹` · `*`
+- page 232 (p. 206): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 233 (p. 207), note 1: `Schmölders,` · `1 Schmdlders,`
+- page 233 (p. 207), note 1: `Écoles` · `Ecoles`
+- page 233 (p. 207), note 2: `,"` · ``
+- page 233 (p. 207): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 235 (p. 209): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 237 (p. 211): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 238 (p. 212), note 3: `Fidèles."` · `Fidéles,””`
+- page 238 (p. 212): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 239 (p. 213), note 1: `ii1.` · `iii.`
+- page 239 (p. 213), note 1: `•` · `+`
+- page 240 (p. 214), note 2: `cap, xvii.` · `cap. xvii,`
+- page 240 (p. 214): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 242 (p. 216), note 1: `ı` · `1`
+- page 242 (p. 216): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 243 (p. 217), note 2: `i.` · `1.`
+- page 243 (p. 217): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 244 (p. 218), note 3: `"` · ``
+- page 244 (p. 218), note 3: `desires.` · `desires,`
+- page 244 (p. 218), note 3: `?` · ``
+- page 244 (p. 218): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 248 (p. 222), note 4: `` · `Pp. 59. 4 Supra,`
+- page 248 (p. 222), note 4: `59.` · `177.`
+- page 248 (p. 222): Vision gives 5 notes, the Internet Archive about 0: check the numbering
+- page 249 (p. 223), note 2: `•` · `cap. xvii. ¢`
+- page 249 (p. 223): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 250 (p. 224), note 2: `1o` · `ro`
+- page 250 (p. 224): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 256 (p. 230), note 2: `Whitman.` · `Whitman,`
+- page 256 (p. 230): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 257 (p. 231): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 258 (p. 232), note 3: `Symons).` · `Symons) ,`
+- page 258 (p. 232): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 259 (p. 233): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 261 (p. 235): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 262 (p. 236): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 264 (p. 238), note 1: `Migseica p 5, 5o alao roulin, 1 La Chaco dOation Cp lay duog or e` · `Présence.’’ For a balanced view, Maréchal, ‘‘Studies in the Psychology of the Mystics,’ p.55. See also Poulain, ‘Les Graces d’Oraison,”’ cap. Vv.`
+- page 264 (p. 238): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 265 (p. 239): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 268 (p. 242): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 269 (p. 243): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 271 (p. 245), note 1: `= 'Love` · `. : ; , 2 “Tove`
+- page 271 (p. 245), note 4: `xxxiїi.` · `XXxili.`
+- page 271 (p. 245), note 5: `xxviii. §$` · `XXvili. §§`
+- page 271 (p. 245): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 274 (p. 248), note 1: `deeply....` · `deeply-aaee`
+- page 274 (p. 248), note 1: `saw is such, that it suffices not to call it "little.' O Light Eternal, Who only in Thyself abidest, only Thyself dost comprehend, and, of Thyself comprehended and Thyself comprehending, dost love and smile!" 1 The Latin is more vivid: "Est iste mundus pregnans de Deo."` · ``
+- page 274 (p. 248): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 277 (p. 251), note 1: `¡` · `1`
+- page 277 (p. 251), note 4: `II.` · `II,`
+- page 277 (p. 251): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 278 (p. 252): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 279 (p. 253), note 1: `cut.,` · `cit.,`
+- page 279 (p. 253): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 281 (p. 255): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 282 (p. 256): Vision gives 7 notes, the Internet Archive about 1: check the numbering
+- page 283 (p. 257), note 1: `¡ -Fioretti,"` · `1 “Fioretti,”`
+- page 283 (p. 257): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 284 (p. 258), note 1: `,` · `»`
+- page 289 (p. 263), note 1: `"L'Auto. matisme "L'État` · `“TL Automatisme psychologique’”’ and “T’Etat`
+- page 289 (p. 263), note 1: `` · `’`
+- page 289 (p. 263): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 290 (p. 264), note 1: `‹` · `*`
+- page 290 (p. 264), note 1: `Grâces` · `Graces`
+- page 290 (p. 264), note 1: `iii.` · `iii,`
+- page 290 (p. 264), note 2: `Cross,` · `Cross.`
+- page 290 (p. 264), note 2: `Hügel,` · `p. 15. Von Hiigel,`
+- page 290 (p. 264): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 291 (p. 265), note 3: `condition." ("E1` · `condition,” (“El`
+- page 291 (p. 265), note 4: `'"` · ``
+- page 291 (p. 265): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 292 (p. 266), note 1: `ı` · `1`
+- page 292 (p. 266), note 1: `"` · ``
+- page 292 (p. 266): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 293 (p. 267), note 2: `,"` · ``
+- page 293 (p. 267), note 2: `crèche` · `créche`
+- page 293 (p. 267): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 295 (p. 269), note 1: `Siena,",` · `Siena,”`
+- page 295 (p. 269), note 2: `"Études` · `“Etudes`
+- page 295 (p. 269): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 296 (p. 270): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 297 (p. 271), note 1: `"El` · `t **R]`
+- page 297 (p. 271): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 298 (p. 272), note 1: `auditig) isto de laf inndaciones, Cs t, ll 0t cnsta nesii.` · `auditions St. John of the Cross, op, cit., 1. ii. Caps. Xxviii.`
+- page 298 (p. 272): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 299 (p. 273): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 302 (p. 276): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 303 (p. 277): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 305 (p. 279), note 1: `т` · `r`
+- page 305 (p. 279): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 307 (p. 281): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 308 (p. 282), note 2: `Il` · `I]`
+- page 308 (p. 282): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 309 (p. 283), note 1: `forth. ...` · `forth....`
+- page 309 (p. 283), note 2: `1. il, caps, xvii,` · `1, ii. caps. xvii.`
+- page 309 (p. 283): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 310 (p. 284): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 312 (p. 286), note 1: `*` · `_?`
+- page 312 (p. 286), note 1: `*His` · `“His`
+- page 312 (p. 286), note 2: `(St. Angèle` · `(St, Angéle`
+- page 312 (p. 286), note 2: `22g).` · `229). ie : Sher aes`
+- page 312 (p. 286): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 313 (p. 287), note 3: `itng oó roses, inan aind evolly wvisdon, to beasise itsd` · `long-continued sanctity’’ (“Holy Wisdom,” Treatise iil. § iv, cap. iii.).`
+- page 313 (p. 287): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 316 (p. 290), note 2: `s G.` · `5 G,`
+- page 316 (p. 290): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 317 (p. 291), note 1: `‹` · `:`
+- page 317 (p. 291): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 318 (p. 292), note 1: `saxi.` · `#xi.`
+- page 325 (p. 299): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 326 (p. 300), note 1: `•` · `cap. lvii.). *`
+- page 326 (p. 300): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 328 (p. 302), note 2: `8.` · `109).`
+- page 328 (p. 302): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 329 (p. 303): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 330 (p. 304): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 331 (p. 305), note 3: `` · `*`
+- page 331 (p. 305), note 4: `loc.` · `foc.`
+- page 331 (p. 305): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 333 (p. 307): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 334 (p. 308): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 336 (p. 310): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 343 (p. 317), note 1: `¡` · `1`
+- page 344 (p. 318), note 2: `Ixvi.(condensed).` · `lxvi.(condensed),`
+- page 344 (p. 318): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 350 (p. 324): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 351 (p. 325), note 1: `* St.` · `2 St,`
+- page 353 (p. 327), note 1: `,` · `s`
+- page 354 (p. 328), note 1: `¡` · `*`
+- page 354 (p. 328), note 1: `(Enlish transtation, Piloly` · `(English translation, p. 189). * Compare Baker, “Holy`
+- page 354 (p. 328): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 364 (p. 338), note 1: `‹` · ``
+- page 364 (p. 338), note 2: `,"` · ``
+- page 364 (p. 338): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 365 (p. 339), note 1: `ı` · `1`
+- page 365 (p. 339), note 1: `vill. .` · `viii. »`
+- page 365 (p. 339), note 1: `"` · ``
+- page 365 (p. 339): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 366 (p. 340): Vision gives 3 notes, the Internet Archive about 0: check the numbering
+- page 369 (p. 343), note 1: `‹` · `1`
+- page 369 (p. 343), note 1: `I. *` · `1. s`
+- page 369 (p. 343), note 1: `` · `}`
+- page 370 (p. 344), note 1: `R. Otto, "The` · `x Re -Otto: ~ Che`
+- page 370 (p. 344): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 372 (p. 346): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 373 (p. 347), note 1: `St. Angèle,` · `1 St, Angéle,`
+- page 373 (p. 347), note 1: `"` · ``
+- page 376 (p. 350), note 1: `` · `the image of`
+- page 376 (p. 350), note 1: `` · `mind`
+- page 377 (p. 351): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 379 (p. 353), note 2: `ch.` · `ctt.`
+- page 379 (p. 353), note 3: `,"` · ``
+- page 379 (p. 353): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 381 (p. 355), note 1: `26o. *` · `260. a`
+- page 382 (p. 356), note 1: `191I.` · `1911.`
+- page 382 (p. 356), note 1: `viil. 8.` · `viii. 8,`
+- page 383 (p. 357): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 384 (p. 358), note 1: `lowerin` · `lowering`
+- page 384 (p. 358), note 3: `Hügel,` · `Higel,`
+- page 384 (p. 358): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 385 (p. 359), note 1: `specıtic` · `specific person,`
+- page 385 (p. 359): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 391 (p. 365): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 392 (p. 366): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 393 (p. 367), note 1: `Escura." *` · `Escura,”” a`
+- page 393 (p. 367), note 3: `Journal, July, I91o.` · ``
+- page 393 (p. 367): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 397 (p. 371): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 399 (p. 373), note 1: `=` · `a`
+- page 399 (p. 373), note 3: `536 seg.` · `530 seq. 5s St Teresa, voc. cit.`
+- page 399 (p. 373), note 4: `cut.` · `cit.`
+- page 399 (p. 373): Vision gives 4 notes, the Internet Archive about 0: check the numbering
+- page 400 (p. 374), note 1: `"` · `>`
+- page 400 (p. 374): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 403 (p. 377): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 405 (p. 379), note 1: `Françoise` · `Frang¢oise`
+- page 405 (p. 379), note 1: `,"` · ``
+- page 405 (p. 379): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 411 (p. 385), note 1: `a From the` · ``
+- page 411 (p. 385): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 412 (p. 386), note 1: `1. ii.` · `1, ii,`
+- page 412 (p. 386): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 413 (p. 387), note 1: `‹` · `1`
+- page 413 (p. 387), note 1: `,"` · ``
+- page 413 (p. 387): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 414 (p. 388), note 3: `"St.` · `“St,`
+- page 414 (p. 388): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 415 (p. 389): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 418 (p. 392): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 419 (p. 393), note 1: `¡` · `1`
+- page 422 (p. 396): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 426 (p. 400), note 3: `mane sopas p. 127 Ppolmhis` · `man who has “gazed upon his`
+- page 426 (p. 400): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 427 (p. 401), note 1: `* Leben, cap. xxi.` · ``
+- page 429 (p. 403), note 2: `Ibld.,` · `: Leben, cap. xxiil. 2 Tbtd.,`
+- page 429 (p. 403): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 431 (p. 405), note 1: `World")• "I` · `World”). F ; “T`
+- page 431 (p. 405), note 1: `` · `,`
+- page 431 (p. 405): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 437 (p. 411), note 3: `beaven, thru` · `“Tf I were`
+- page 437 (p. 411), note 3: `mi` · `me`
+- page 437 (p. 411): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 438 (p. 412), note 2: `I.` · `1.`
+- page 438 (p. 412): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 439 (p. 413), note 1: `D;,` · ``
+- page 439 (p. 413), note 1: `iz` · `197. s Eucken,`
+- page 439 (p. 413), note 2: `p.96. * Eucken,` · `p. 96.`
+- page 439 (p. 413): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 440 (p. 414), note 1: `¡` · `™`
+- page 440 (p. 414), note 2: `Par. xxx. 115-I30` · `™ “Theologia Germanica,”’ cap, xli. a Par, xxx, 115-130`
+- page 440 (p. 414): Vision gives 2 notes, the Internet Archive about 0: check the numbering
+- page 441 (p. 415), note 1: `=` · `f ? rn re 2`
+- page 441 (p. 415): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 442 (p. 416): Vision gives 5 notes, the Internet Archive about 1: check the numbering
+- page 443 (p. 417), note 1: `Par.` · `t Par,`
+- page 443 (p. 417), note 3: `,"` · ``
+- page 443 (p. 417): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 445 (p. 419), note 4: `bk. iii.` · `bk, iii,`
+- page 445 (p. 419): Vision gives 4 notes, the Internet Archive about 1: check the numbering
+- page 448 (p. 422): Vision gives 1 notes, the Internet Archive about 0: check the numbering
+- page 449 (p. 423), note 1: `,"The` · `t “The`
+- page 449 (p. 423), note 1: `i ,` · `i. : tie s`
+- page 450 (p. 424), note 1: `*` · `_?`
+- page 450 (p. 424): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 451 (p. 425), note 1: `cxcvi. col.` · `cxcvi, col,`
+- page 451 (p. 425): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 455 (p. 429): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 457 (p. 431), note 1: `Par.` · `1 Par,`
+- page 457 (p. 431), note 2: `"` · ``
+- page 457 (p. 431): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 459 (p. 433), note 2: `Par. xххiїi.` · `1 Par, xxxiii.`
+- page 459 (p. 433): Vision gives 3 notes, the Internet Archive about 1: check the numbering
+- page 460 (p. 434), note 4: `x*xiurea Dicta," "` · `xxxiii. 124-26. 7`
+- page 460 (p. 434): Vision gives 4 notes, the Internet Archive about 0: check the numbering
+- page 461 (p. 435): Vision gives 2 notes, the Internet Archive about 1: check the numbering
+- page 462 (p. 436), note 1: `т` · `I`
+- page 462 (p. 436): Vision gives 4 notes, the Internet Archive about 0: check the numbering
+- page 463 (p. 437): Vision gives 2 notes, the Internet Archive about 1: check the numbering
