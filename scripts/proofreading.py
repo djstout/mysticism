@@ -57,6 +57,7 @@ PROOFREADING = [
     (232, "“‘What brought you to this perfection?’\n\n\" 'What brought you to this perfection?'",
           "“‘What brought you to this perfection?’"),
     (360, "\n\nddly enough, it is", "\n\nOddly enough, it is"),
+    (370, "Not to see what appears to oneself.” $ ^{1} $", "Not to see what appears to oneself.” $ ^{2} $"),   # ² on the scan
     (110, "between a\n\n $ ^{1} $ They", "between a\n\n1 They"),     # note 1's number, not a mark
 ]
 

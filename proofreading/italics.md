@@ -2,7 +2,7 @@
 
 Written by `scripts/find_italics.py` from the slant of each word on the scan (`scripts/read_slant.py`). The build sets each phrase in italics: the given occurrence of it in that place (`text`, a note, or the bibliography) of that scan page. Mark a wrong row `drop` in the last column, and add a missed one marked `keep`: a rerun remembers both.
 
-853 phrases (scores: italic at 1.06, next to italic at 1.02).
+854 phrases (scores: italic at 1.06, next to italic at 1.02).
 
 | scan page | where | occurrence | phrase | |
 | --- | --- | --- | --- | --- |
@@ -487,6 +487,7 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 368 | text | 4 | this | drop |
 | 369 | note 2 | 1 | Ibid | |
 | 370 | text | 1 | Mysterium tremendum et fascinans | |
+| 370 | text | 8 | in | keep |
 | 371 | text | 1 | Master | |
 | 371 | text | 1 | upon | drop |
 | 371 | note 3 | 1 | Ibid | |

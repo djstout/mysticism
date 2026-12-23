@@ -217,6 +217,10 @@ def clean_page(p, body):
                                       or paras[k] in ("1910", "1930")):
         k += 1
     paras = paras[k:]
+    if paras and "\n" in paras[0]:     # a running head ScanRead ran into the first paragraph's lines
+        head, rest = paras[0].split("\n", 1)
+        if plain_head(head) in HEADS:
+            paras[0] = rest
     while paras and (is_folio(paras[-1]) or re.fullmatch(r"[A-Z]{1,2}", paras[-1])):
         paras.pop()
     return paras
@@ -399,8 +403,8 @@ def page_blocks(p, paras):
                 out.append(("heading", bare, q))
         elif re.fullmatch(r"(AUDITION|VISION|AUTOMATIC SCRIPT|RECOLLECTION|QUIET|RAPTURE)", x):
             out.append(("heading", x, q))
-        elif VERSE_LINE in x:
-            out.append(("verse", x, q))
+        elif VERSE_LINE in x or ("\n" in x.strip() and all(len(l) < 80 for l in x.strip().split("\n"))):
+            out.append(("verse", x, q))      # ScanRead kept the printed lines
         elif q.lines and q.single and q.indent > VERSE_INDENT and len(x) < 90:
             out.append(("verse", x, q))
         elif q.lines and q.small and q.indent > 0.15 and q.gap > 0.1 and len(x) < 150:
@@ -572,9 +576,12 @@ def render(blocks, notes, level=2):
         elif b.kind == "verse":
             base = min(i for _, i, _ in b.lines)
             rows = []
+            page = b.pdf
             for k, (l, ind, stanza) in enumerate(b.lines):
                 cls = ["line"] + (["indent"] if ind > base + 0.02 else []) + (["stanza"] if stanza and k else [])
-                rows.append(f'<p class="{" ".join(cls)}">{ts(l, b.pdf)}</p>')
+                rows.append(f'<p class="{" ".join(cls)}">{ts(l, page)}</p>')
+                for m in re.finditer(r"\x03([^\x04]+)\x04", l):   # the lines after a page break are that page's
+                    page = label_pdf(m.group(1))
             out.append('<div class="poem">' + "".join(rows) + "</div>")
         elif b.kind == "number":
             out.append(f'<h{level + 1} class="section-number">{ts(b.text, b.pdf)}</h{level + 1}>')

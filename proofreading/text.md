@@ -5956,9 +5956,9 @@ To rend, every instant, a hundred veils.
 The first moment, to renounce life;
 The last step, to fare without feet.
 To regard this world as invisible,
-Not to see what appears to oneself.” $ ^{1} $
+Not to see what appears to oneself.” $ ^{2} $
 
-This acknowledgment of our intellectual ignorance, this humble surrender, is the entrance into the "Cloud of Unknowing": the first step towards mystical knowledge of the Absolute. "For Truth and Humility are full true sisters," $ ^{2} $ says Hilton,
+This acknowledgment of our intellectual ignorance, this humble surrender, is the entrance into the "Cloud of Unknowing": the first step towards mystical knowledge of the Absolute. "For Truth and Humility are full true sisters," says Hilton,
 
 <!-- Page 371 -->
 
