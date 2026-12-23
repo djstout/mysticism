@@ -128,7 +128,7 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 106 | text | 1 | one thing | |
 | 107 | text | 1 | The business and method of Mysticism is Love | |
 | 110 | text | 1 | Amans Deum anima sub Deo despicit universa | |
-| 110 | text | 1 | Amor ordinem nsecit | |
+| 110 | text | 1 | Amor ordinem nescit | |
 | 110 | text | 1 | Confessiones Amantis | keep |
 | 110 | text | 1 | Confessiones Amantis, A | drop |
 | 111 | text | 1 | Blessed are the cleane of | |
@@ -299,7 +299,7 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 229 | note 3 | 1 | liberty.”—Jacopone da Todi | drop |
 | 230 | text | 1 | Only admit us to thy peace; and we shall be saved | |
 | 230 | note 2 | 1 | Ibid | |
-| 231 | note + | 1 | Op. cit | |
+| 231 | text | 1 | Op. cit | |
 | 233 | text | 1 | more what thou despiseth than what thou forsaketh | drop |
 | 233 | text | 1 | see more what thou despiseth than what thou forsaketh | keep |
 | 234 | note 1 | 1 | op. cit | |
@@ -568,7 +568,7 @@ Written by `scripts/find_italics.py` from the slant of each word on the scan (`s
 | 425 | text | 1 | Way. We | drop |
 | 426 | note 1 | 1 | Vide supra | |
 | 427 | text | 1 | Militia est | |
-| 429 | text | 1 | Viriliter agitel | |
+| 429 | text | 1 | Viriliter agite! | |
 | 431 | text | 1 | Viriliter agite | |
 | 431 | note 1 | 1 | Ring | drop |
 | 433 | text | 1 | fiat | |

@@ -66,7 +66,7 @@ resplende nel mio core,"
 284	2	by eye	ct: in a word, the whole consciousness.”
 286	1	by eye	tly he lives and sickerly he shall die.”
 290	1	found	uth and beauty as the stuffing of birds.
-291	5	by eye	igious enthusiasm or previous knowledge.
+291	5	by eye	gious enthusiasms or previous knowledge.
 292	1	found	loating on the moving deeps of feeling,"
 298	3	found	 were spoken in German and not in Latin.
 300	1	found	n indication of its automatic character.
@@ -90,7 +90,6 @@ resplende nel mio core,"
 359	1	found	 all the knowing that they have of Him.”
 361	1	by eye	y, and as though he were one therewith,”
 362	1	by eye	man mingles with the psychology of God.”
-370	2	found	uth and Humility are full true sisters,"
 377	1	by eye	t has studied to God only to take heed.”
 382	2	found	 lasts, the nerves are made to feel it.”
 386	1	by eye	he prelude to ecstasy. Julian of Norwich

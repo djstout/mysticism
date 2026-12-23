@@ -540,7 +540,7 @@
 
 <!-- Page 121 -->
 
-1 Quoted by W. L. Lilly, “Many Mansions,” p. 140.  $ ^{2} $ Ennead vi. 9.
+1 Quoted by W. L. Lilly, “Many Mansions,” p. 140.
 
 2 Ennead vi. 9.
 
@@ -722,7 +722,7 @@
 
 <!-- Page 146 -->
 
-+ ! "De Itinerario Mentis in Deo," cap. vii.
+1 "De Itinerario Mentis in Deo," cap. vii.
 
 <!-- Page 149 -->
 
@@ -814,7 +814,7 @@
 
 <!-- Page 162 -->
 
-1 Vide infra, pt. ii. caps. i. and v.
+1 Vide infra, pt. ii. caps. i. and x.
 
 <!-- Page 163 -->
 
@@ -1154,7 +1154,7 @@
 
 <!-- Page 226 -->
 
-1 “Theologia Germanica”
+1 "Theologia Germanica," cap. xiv.
 
 <!-- Page 228 -->
 
@@ -1165,8 +1165,6 @@
 3 St. John of the Cross, “Subida del Monte Carmelo,” bk. i. cap. xiii.
 
 <!-- Page 229 -->
-
-+ "Theologia Germanica," cap. v.
 
 1 “Theologia Germanica,” cap. v.
 
@@ -1183,10 +1181,6 @@
 3 Pfeiffer. Tractato x. (Eng. translation., p. 348).
 
 4 “Sacrum Commercium Beati Francisci cum Domina Paupertate,” caps. iv. and v. (Rawnsley’s translation).
-
-<!-- Page 231 -->
-
-+ Op. cit., cap. xxii.
 
 <!-- Page 232 -->
 
@@ -2246,7 +2240,7 @@
 
 <!-- Page 404 -->
 
-1 “Psychology of Religion” p. 41
+1 “Psychology of Religion,” p. 24.
 
 <!-- Page 405 -->
 
@@ -2262,7 +2256,7 @@
 
 <!-- Page 407 -->
 
-1 "Journal Spirituel," p. 233.CC
+1 "Journal Spirituel," p. 233.
 
 2 Vie., cap. xxiii.
 

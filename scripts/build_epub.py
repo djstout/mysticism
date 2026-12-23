@@ -403,6 +403,8 @@ def page_blocks(p, paras):
                 out.append(("heading", bare, q))
         elif re.fullmatch(r"(AUDITION|VISION|AUTOMATIC SCRIPT|RECOLLECTION|QUIET|RAPTURE)", x):
             out.append(("heading", x, q))
+        elif re.fullmatch(r"Op\. cit\., cap\. [ivxl]+\.", plain(x).strip()):
+            out.append(("source", x, q))         # a quotation's source, set under it on the right (p. 209)
         elif VERSE_LINE in x or ("\n" in x.strip() and all(len(l) < 80 for l in x.strip().split("\n"))):
             out.append(("verse", x, q))      # ScanRead kept the printed lines
         elif q.lines and q.single and q.indent > VERSE_INDENT and len(x) < 90:
@@ -586,6 +588,8 @@ def render(blocks, notes, level=2):
         elif b.kind == "number":
             out.append(f'<h{level + 1} class="section-number">{ts(b.text, b.pdf)}</h{level + 1}>')
             first_para = True
+        elif b.kind == "source":
+            out.append(f'<p class="quote-source">{ts(b.text, b.pdf)}</p>')
         elif b.kind == "display":
             out.append(f'<p class="display">{ts(b.text, b.pdf)}</p>')
         else:
