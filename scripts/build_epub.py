@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the Reader's Edition EPUB of *Mysticism* (Evelyn Underhill; the twelfth edition, revised, 1930).
+"""Build the Anamnesis Edition EPUB of *Mysticism* (Evelyn Underhill; the twelfth edition, revised, 1930).
 
     python3 scripts/build_epub.py      # writes build/Mysticism.epub
 
@@ -34,8 +34,8 @@ CSS = Path(__file__).resolve().parent / "book.css"
 OUT = ROOT / "build" / "Mysticism.epub"
 BOOK_ID = "urn:uuid:" + str(uuid.uuid5(uuid.NAMESPACE_URL, "reader-edition/mysticism/1930"))
 
-# The Reader's Edition: its number (raise it for each release) and who prepared it
-EDITION, EDITION_YEAR, EDITOR = "1.0", "2026", "Daniel Stout II"
+# The Anamnesis Edition: its number (raise it for each release) and who prepared it
+EDITION, EDITION_YEAR, EDITOR = "1.1", "2026", "Daniel Stout II"
 REPO = "https://github.com/djstout/mysticism"
 
 
@@ -702,14 +702,14 @@ def part_doc(part, pages):
 
 def title_page():
     return page_doc("Mysticism", f"""<div class="title-page" epub:type="titlepage">
-  <p class="edition-tag">Twelfth Edition, 1930 · Reader’s Edition</p>
+  <p class="edition-tag">Twelfth Edition, 1930 · Anamnesis Edition</p>
   <h1 class="book-title">Mysticism</h1>
   <p class="book-subtitle">A Study in the Nature and Development of Man’s Spiritual Consciousness</p>
   <hr class="ornament-rule"/>
   <p class="book-by">By</p>
   <p class="book-author">Evelyn Underhill</p>
   <p class="colophon-small">New York: E. P. Dutton and Company Inc. · Twelfth Edition, Revised, 1930</p>
-  <p class="colophon-small">Reader’s Edition {EDITION} · Prepared by {EDITOR}</p>
+  <p class="colophon-small">Anamnesis Edition {EDITION} · Prepared by {EDITOR}</p>
 </div>""")
 
 
@@ -733,7 +733,7 @@ def contents_page(sections):
         name = f"{s.number}. {typeset(s.title)}" if s.number else typeset(s.title)
         rows.append(f'<li><a href="{s.file}">{name}</a> <span class="toc-pg">p. {s.start}</span></li>')
     rows.append(f'<li><a href="index.xhtml">Index</a> <span class="toc-pg">p. {page_label(INDEX_FIRST)}</span></li>')
-    rows.append('</ul><h2 class="toc-group">Reader’s Edition</h2><ul class="toc-list">'
+    rows.append('</ul><h2 class="toc-group">Anamnesis Edition</h2><ul class="toc-list">'
                 '<li><a href="about.xhtml">About This Edition</a></li></ul>')
     return page_doc("Contents", header("Contents") + pb("xvii") + "\n".join(rows) + pb("xviii"))
 
@@ -1061,7 +1061,7 @@ def index_doc(page_file):
 
 def edition_credit():
     return (f'<h2 class="section-heading">This Edition</h2>'
-            f'<p class="first">Reader’s Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
+            f'<p class="first">Anamnesis Edition {EDITION}, {EDITION_YEAR}. Prepared by {EDITOR}.</p>'
             f'<p>The latest version, the scan it was made from and the scripts that build it are at '
             f'<a href="{REPO}">{REPO.removeprefix("https://")}</a>, where you can also report a mistake.</p>')
 
@@ -1094,7 +1094,7 @@ def opf(files, images):
 <meta refines="#editor" property="role" scheme="marc:relators">edt</meta>
 <dc:language>en</dc:language>
 <dc:date>1930</dc:date>
-<dc:publisher>Reader's Edition</dc:publisher>
+<dc:publisher>Anamnesis Edition</dc:publisher>
 <dc:description>A Study in the Nature and Development of Man's Spiritual Consciousness. The twelfth edition, revised (1930), rebuilt from a scan of the Dutton printing, keeping its page numbers, with its footnotes linked.</dc:description>
 <dc:source>https://archive.org/details/mysticism0000evel_s2q6</dc:source>
 <meta property="dcterms:modified">{modified}</meta>

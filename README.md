@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="artwork/cover.jpg" alt="Cover of the Reader's Edition: Mysticism, by Evelyn Underhill, 1930" width="260">
+  <img src="artwork/cover.jpg" alt="Cover of the Anamnesis Edition: Mysticism, by Evelyn Underhill, 1930" width="260">
 </p>
 
 <h1 align="center">Mysticism</h1>
@@ -7,12 +7,12 @@
 <p align="center">
   <em>A Study in the Nature and Development of Man's Spiritual Consciousness, by Evelyn Underhill<br>
   Twelfth edition, revised (1930): the author's last revision</em><br>
-  A Reader's Edition for phones, e-readers and print
+  An Anamnesis Edition for phones, e-readers and print
 </p>
 
 <p align="center">
-  <a href="https://github.com/djstout/mysticism/releases/latest/download/Mysticism.epub"><b>Reader's Edition EPUB</b></a> ·
-  <a href="https://github.com/djstout/mysticism/releases/latest/download/Mysticism.pdf"><b>Reader's Edition PDF</b></a><br>
+  <a href="https://github.com/djstout/mysticism/releases/latest/download/Mysticism.epub"><b>Anamnesis Edition EPUB</b></a> ·
+  <a href="https://github.com/djstout/mysticism/releases/latest/download/Mysticism.pdf"><b>Anamnesis Edition PDF</b></a><br>
   <a href="https://archive.org/download/mysticism0000evel_s2q6/mysticism0000evel_s2q6.pdf">Original book (PDF)</a> ·
   <a href="https://github.com/djstout/mysticism/releases">All releases</a>
 </p>
@@ -25,12 +25,12 @@ magic. Part Two, "The Mystic Way", follows the stages the mystics describe, from
 purgation, illumination and the dark night of the soul to the unitive life. Underhill quotes hundreds of them, from
 Plotinus and Dionysius to St. Teresa, Ruysbroeck, Jacob Boehme and Blake. An appendix sketches the history of
 European mysticism, and a bibliography lists their works. By 1930 it had reached its twelfth edition, which Underhill
-revised for the last time. This Reader's Edition rebuilds that edition from a scan, so you can read it comfortably on a phone or e-reader, or
+revised for the last time. This Anamnesis Edition rebuilds that edition from a scan, so you can read it comfortably on a phone or e-reader, or
 print it.
 
 ## Downloads
 
-### The Reader's Edition
+### The Anamnesis Edition
 
 | File | Description |
 |---|---|
